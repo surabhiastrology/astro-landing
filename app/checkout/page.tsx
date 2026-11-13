@@ -738,6 +738,7 @@ function getCheckoutPresentation(service: string, plan: string): CheckoutPresent
   if (product.includes("consultation")) {
     const priority = selectedPlan.includes("priority");
     const videoCall = selectedPlan.includes("video");
+    const voiceCall = selectedPlan.includes("voice");
     return {
       image: "/checkout/surbhi-consultation-session.webp",
       imageAlt: "Surbhi Gupta writing consultation notes at her desk",
@@ -745,12 +746,14 @@ function getCheckoutPresentation(service: string, plan: string): CheckoutPresent
       imageContainerClassName: "aspect-[4/5]",
       intro: videoCall
         ? "Share your details so we can arrange your private video consultation with Surbhi ji."
+        : voiceCall
+          ? "Share your details so we can arrange your private voice consultation with Surbhi ji."
         : "Share your details so we can coordinate your personal consultation with Surbhi ji.",
       deliveryTitle: "Consultation updates on WhatsApp",
       deliveryDetail: "We’ll contact you here with the next steps.",
       quote: "A focused conversation can bring clarity to the questions that matter most.",
       benefits: [
-        priority ? "Priority booking with fast-track consultation" : videoCall ? "30-minute private video call" : "Private in-person consultation",
+        priority ? "Priority booking with fast-track consultation" : videoCall ? "30-minute private video call" : voiceCall ? "30-minute private voice call" : "Private in-person consultation",
         "Personal guidance from Surbhi ji",
         "Private coordination through WhatsApp",
       ],

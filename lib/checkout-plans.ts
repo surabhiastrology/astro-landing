@@ -41,6 +41,13 @@ const CHECKOUT_PLANS: readonly CheckoutPlan[] = [
   },
   {
     service: "Surbhi Consultation",
+    plan: "Voice Call",
+    reportType: "Surbhi Consultation - Voice Call",
+    amount: 11000,
+    whatsappSelection: { intent: "surbhi_consultation", planId: "consultation_voice" },
+  },
+  {
+    service: "Surbhi Consultation",
     plan: "Video Call",
     reportType: "Surbhi Consultation - Video Call",
     amount: 15000,

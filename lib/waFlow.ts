@@ -30,10 +30,12 @@ function getServicePlans(intent: string = "", isHi: boolean) {
     return [{
       title: isHi ? "परामर्श योजनाएं" : "Consultation Plans",
       rows: isHi ? [
+        { id: "consultation_voice", title: "वॉइस कॉल (₹11,000)", description: "सुरभि जी से 30 मिनट की निजी फोन कॉल" },
         { id: "consultation_video", title: "वीडियो कॉल (₹15,000)", description: "सुरभि जी से 30 मिनट की निजी बातचीत" },
         { id: "consultation_offline", title: "आमने-सामने (₹24,000)", description: "सुरभि जी से व्यक्तिगत मुलाकात" },
         { id: "consultation_priority", title: "प्रायोरिटी (₹51,000)", description: "प्राथमिकता के साथ निजी परामर्श" }
       ] : [
+        { id: "consultation_voice", title: "Voice Call (₹11,000)", description: "30-minute private call with Surbhi ji" },
         { id: "consultation_video", title: "Video Call (₹15,000)", description: "30 minutes, one-to-one with Surbhi ji" },
         { id: "consultation_offline", title: "In Person (₹24,000)", description: "A private meeting with Surbhi ji" },
         { id: "consultation_priority", title: "Priority (₹51,000)", description: "Priority personal consultation" }
@@ -233,13 +235,13 @@ export function nextMessage(
               title: isHindi ? "रिपोर्ट और परामर्श" : "Reports & Consultation",
               rows: isHindi ? [
                 { id: "surbhi_kundli", title: "सुरभि कुंडली", description: "आपकी व्यक्तिगत कुंडली" },
-                { id: "surbhi_consultation", title: "सुरभि जी से परामर्श", description: "वीडियो कॉल या आमने-सामने मुलाकात" },
+                { id: "surbhi_consultation", title: "सुरभि जी से परामर्श", description: "वॉइस, वीडियो या आमने-सामने" },
                 { id: "numerology_report", title: "अंकशास्त्र रिपोर्ट", description: "नाम सुझाव और व्याख्या" },
                 { id: "couple_match_making", title: "कुंडली मिलान", description: "सफल विवाह के लिए" },
                 { id: "baby_name_report", title: "बच्चों के नाम की रिपोर्ट", description: "सार्थक नामों के सुझाव" }
               ] : [
                 { id: "surbhi_kundli", title: "Surbhi Kundali", description: "Your personal birth-chart report" },
-                { id: "surbhi_consultation", title: "Speak with Surbhi ji", description: "Private video or in-person session" },
+                { id: "surbhi_consultation", title: "Speak with Surbhi ji", description: "Voice, video or in-person session" },
                 { id: "numerology_report", title: "Numerology Report", description: "Name suggestions & meaning" },
                 { id: "couple_match_making", title: "Couple Match Making", description: "Kundali Milan for marriage" },
                 { id: "baby_name_report", title: "Baby Name Report", description: "Meaningful baby names" }
@@ -284,8 +286,8 @@ export function nextMessage(
           : `🌙 *Surbhi Kundali*\nSurbhi ji will prepare your personal report using your birth details.\n\n✨ At ₹999, choose one question from our suggested list. At ₹2,999, write one question in your own words.\n\n👇 Choose the guidance that suits you.`;
       } else if (selectedIntent.includes("consultation") || selectedIntent.includes("परामर्श")) {
         hookReply = isHi
-          ? `✨ *सुरभि जी से निजी परामर्श*\nअपनी बात सीधे सुरभि जी के साथ साझा करें। वीडियो कॉल या आमने-सामने मुलाकात में से अपना पसंदीदा तरीका चुनें।\n\n👇 उपलब्ध विकल्प देखें।`
-          : `✨ *A private consultation with Surbhi ji*\nSpeak with her directly about what matters to you. Choose a video call or meet her in person.\n\n👇 Explore your options.`;
+          ? `✨ *सुरभि जी से निजी परामर्श*\nअपनी बात सीधे सुरभि जी के साथ साझा करें। वॉइस कॉल, वीडियो कॉल या आमने-सामने मुलाकात में से अपना पसंदीदा तरीका चुनें।\n\n👇 उपलब्ध विकल्प देखें।`
+          : `✨ *A private consultation with Surbhi ji*\nSpeak with her directly about what matters to you. Choose a voice call, video call or in-person meeting.\n\n👇 Explore your options.`;
       } else {
         hookReply = isHi
           ? `💼 ${msg} को लेकर सही मार्गदर्शन पाने के लिए, हम ये सेवाएँ सुझाते हैं।\n\n 👇 नीचे अपना पसंदीदा विकल्प चुनें। \n\n कोई दूसरी सेवा देखनी है? बस MORE टाइप करें।`
