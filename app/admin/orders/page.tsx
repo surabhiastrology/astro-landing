@@ -19,6 +19,21 @@ function formatWhatsAppNumber(phone: string | null | undefined) {
   return `+${digits.length === 10 ? `91${digits}` : digits}`;
 }
 
+function formatOrderDateTime(value: string | null | undefined) {
+  if (!value) return "Time unavailable";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Time unavailable";
+  return `${new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  }).format(date)} IST`;
+}
+
 export default function OrdersPage() {
   const [orders, setOrders] = useState([]);
   const [filteredOrders, setFilteredOrders] = useState([]);
@@ -66,7 +81,7 @@ export default function OrdersPage() {
 
   const exportToCSV = () => {
     const csvData = orders.map((o: any) => ({
-      Date: new Date(o.createdAt).toLocaleString(),
+      Date: formatOrderDateTime(o.createdAt),
       Customer: o.customer.name,
       Phone: o.customer.phone,
       Email: o.customer.email,
@@ -260,7 +275,7 @@ export default function OrdersPage() {
                 <div className="text-right mr-4">
                   <div className="text-xl font-black text-slate-800 tracking-tighter">₹{order.amount}</div>
                   <div className="text-[10px] font-bold text-slate-400 flex items-center justify-end gap-1">
-                    <Clock size={10} /> {new Date(order.createdAt).toLocaleDateString()}
+                    <Clock size={10} /> {formatOrderDateTime(order.createdAt)}
                   </div>
                   {order.urgentDelivery && order.deliveryDueAt && !order.reportSent && (
                     <div className="mt-1 text-[10px] font-bold text-[#8B1E1E]">Due {new Date(order.deliveryDueAt).toLocaleString("en-IN")}</div>
@@ -306,6 +321,7 @@ export default function OrdersPage() {
                 </h2>
                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Order ID: {viewOrder.orderId}</p>
                 <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Payment ID: {viewOrder.paymentId}</p>
+                <p className="mt-1 text-xs font-semibold text-slate-600">Order recorded: {formatOrderDateTime(viewOrder.createdAt)}</p>
                 {viewOrder.isTestOrder === true && <p className="mt-2 inline-block rounded bg-rose-100 px-2 py-1 text-xs font-black uppercase text-rose-800">TEST ORDER · Preview payment</p>}
                 <p className="mt-2 text-xs font-bold text-sky-800">Order source: {orderSourceLabel(viewOrder.attribution)}</p>
                 {viewOrder.attribution?.utmCampaign && <p className="mt-1 text-xs text-slate-600">Campaign tag: {viewOrder.attribution.utmCampaign}</p>}
