@@ -30,15 +30,15 @@ function getServicePlans(intent: string = "", isHi: boolean) {
     return [{
       title: isHi ? "परामर्श योजनाएं" : "Consultation Plans",
       rows: isHi ? [
-        { id: "consultation_voice", title: "वॉइस कॉल (₹11,000)", description: "सुरभि जी से 30 मिनट की निजी फोन कॉल" },
-        { id: "consultation_video", title: "वीडियो कॉल (₹15,000)", description: "सुरभि जी से 30 मिनट की निजी बातचीत" },
-        { id: "consultation_offline", title: "आमने-सामने (₹24,000)", description: "सुरभि जी से व्यक्तिगत मुलाकात" },
-        { id: "consultation_priority", title: "प्रायोरिटी (₹51,000)", description: "प्राथमिकता के साथ निजी परामर्श" }
+        { id: "consultation_voice", title: "वॉइस कॉल परामर्श", description: "₹11,000 • सुरभि जी से 30 मिनट की निजी फोन कॉल" },
+        { id: "consultation_video", title: "वीडियो कॉल परामर्श", description: "₹15,000 • सुरभि जी से 30 मिनट की वीडियो कॉल" },
+        { id: "consultation_offline", title: "आमने-सामने परामर्श", description: "₹24,000 • सुरभि जी से व्यक्तिगत मुलाकात" },
+        { id: "consultation_priority", title: "प्रायोरिटी परामर्श", description: "₹51,000 • प्राथमिकता के साथ निजी परामर्श" }
       ] : [
-        { id: "consultation_voice", title: "Voice Call (₹11,000)", description: "30-minute private call with Surbhi ji" },
-        { id: "consultation_video", title: "Video Call (₹15,000)", description: "30 minutes, one-to-one with Surbhi ji" },
-        { id: "consultation_offline", title: "In Person (₹24,000)", description: "A private meeting with Surbhi ji" },
-        { id: "consultation_priority", title: "Priority (₹51,000)", description: "Priority personal consultation" }
+        { id: "consultation_voice", title: "Voice Call Consultation", description: "₹11,000 • 30-minute private call with Surbhi ji" },
+        { id: "consultation_video", title: "Video Call Consultation", description: "₹15,000 • 30-minute private video call with Surbhi ji" },
+        { id: "consultation_offline", title: "In Person Consultation", description: "₹24,000 • A private meeting with Surbhi ji" },
+        { id: "consultation_priority", title: "Priority Consultation", description: "₹51,000 • Priority personal session with Surbhi ji" }
       ]
     }];
   }
