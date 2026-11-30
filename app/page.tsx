@@ -748,12 +748,26 @@ export default function NewLandingPage() {
         </div>
       </section>
 
-      <section className="bg-[#fff7e7] px-5 py-8 text-center text-[#3b2012] sm:py-12">
-        <div className="mx-auto max-w-3xl rounded-3xl border border-[#dfbf7a] bg-gradient-to-br from-[#fffdf7] to-[#f5e5c4] px-6 py-8 shadow-lg">
-          <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#8b1e1e]">A new year, a clearer path ✨</span>
-          <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">Your 2027 New Year Prediction</h2>
-          <p className="mx-auto mt-3 max-w-xl leading-7">Explore the year ahead, the opportunities to look out for and the areas of life where you may wish to focus. Add this prediction to your Kundali at checkout for ₹299.</p>
-          <Link href={kundaliCheckoutHref} className="mt-5 inline-block rounded-full bg-[#8b1e1e] px-6 py-3 font-semibold text-white">Explore with my Kundali</Link>
+      <section aria-labelledby="new-year-title" className="overflow-hidden border-y border-[#E8D8B8] bg-[#FCF7EE] px-4 py-14 sm:px-6 lg:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2 lg:gap-16">
+          <div className="relative mx-auto w-full max-w-[480px]">
+            <div className="absolute -inset-2 rounded-[2rem] border border-[#D7B570]/60" aria-hidden="true" />
+            <Image src="/new-year-2027-prediction.webp" alt="A woman looks hopefully toward the sunrise, with the words 2027 New Year Prediction" width={1100} height={1100} sizes="(max-width: 1023px) 90vw, 480px" className="relative aspect-square w-full rounded-[1.6rem] object-cover shadow-[0_18px_45px_rgba(85,45,15,0.16)]" />
+          </div>
+          <div className="text-[#2A1400]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#DCBE7B] bg-[#FFF9EC] px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[#8B1E1E]"><Star className="h-4 w-4" aria-hidden="true" /> A special add-on for 2027</span>
+            <h2 id="new-year-title" className="section-title mt-5 text-3xl leading-tight sm:text-4xl">Step into 2027 with <span className="text-[#A3631D]">greater clarity</span></h2>
+            <p className="mt-4 text-base leading-7 text-[#5C4029] sm:text-lg">Add a New Year Prediction to your Kundali and explore what the year ahead may hold for the parts of life that matter most to you.</p>
+            <ul className="mt-6 grid gap-3 text-sm font-medium text-[#4A2E10] sm:grid-cols-2 sm:text-base">
+              {["Career and opportunities", "Relationships and personal life", "Growth and important focus areas", "Guidance for the year ahead"].map((item) => <li key={item} className="flex items-start gap-2"><Star className="mt-1 h-4 w-4 shrink-0 text-[#B88732]" aria-hidden="true" /><span>{item}</span></li>)}
+            </ul>
+            <div className="mt-7 rounded-2xl border border-[#E2CA99] bg-[#FFF9ED] p-4 sm:p-5">
+              <p className="text-sm font-semibold text-[#8B1E1E]">Optional with your Kundali</p>
+              <p className="mt-1 text-2xl font-bold text-[#2A1400]">Add for ₹299</p>
+              <p className="mt-1 text-sm leading-6 text-[#6B543E]">Select the 2027 prediction at checkout. This is an add-on to your Kundali, not a separate order.</p>
+            </div>
+            <Link href={kundaliCheckoutHref} className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#8B1E1E] px-7 py-3 font-semibold text-white shadow-md transition-colors hover:bg-[#6d1717] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8B1E1E]">Choose your Kundali <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          </div>
         </div>
       </section>
 
