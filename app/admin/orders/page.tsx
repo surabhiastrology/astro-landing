@@ -97,6 +97,7 @@ export default function OrdersPage() {
       Amount: o.amount,
       TestOrder: o.isTestOrder === true ? "Yes" : "No",
       UrgentDelivery: o.urgentDelivery ? "Yes - 24 hours" : "No",
+      NewYearPrediction2027: o.newYearPrediction ? "Yes - ₹299" : "No",
       DeliveryDue: o.deliveryDueAt ? new Date(o.deliveryDueAt).toLocaleString("en-IN") : "",
       PaymentID: o.paymentId,
       OrderID: o.orderId,
@@ -239,6 +240,7 @@ export default function OrdersPage() {
                     {order.isTestOrder === true && <span className="rounded bg-rose-100 px-2 py-0.5 text-[10px] font-black uppercase text-rose-800">TEST ORDER</span>}
                     <span className="rounded bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-800">{orderSourceLabel(order.attribution)}</span>
                     {order.urgentDelivery && <span className="rounded bg-[#F8E9CC] px-2 py-0.5 text-[10px] font-black uppercase text-[#8B1E1E]">Urgent · 24h</span>}
+                    {order.newYearPrediction && <span className="rounded bg-[#F8E9CC] px-2 py-0.5 text-[10px] font-black uppercase text-[#8B1E1E]">2027 Prediction · ₹299</span>}
                   </div>
                   <h3 className="font-bold text-slate-800 mt-1 truncate">{order.reportType}</h3>
                   {order.partner?.name && <p className="mt-1 text-xs font-medium text-slate-600">Couple: {order.customer?.name} &amp; {order.partner.name}</p>}
@@ -327,6 +329,7 @@ export default function OrdersPage() {
                 {viewOrder.attribution?.utmCampaign && <p className="mt-1 text-xs text-slate-600">Campaign tag: {viewOrder.attribution.utmCampaign}</p>}
                 {viewOrder.attribution?.referrerHost && <p className="mt-1 text-xs text-slate-600">Referrer: {viewOrder.attribution.referrerHost}</p>}
                 {viewOrder.urgentDelivery && <p className="mt-2 text-xs font-bold text-[#8B1E1E]">Urgent delivery · due {viewOrder.deliveryDueAt ? new Date(viewOrder.deliveryDueAt).toLocaleString("en-IN") : "within 24 hours of payment"}</p>}
+                {viewOrder.newYearPrediction && <p className="mt-2 text-xs font-bold text-[#8B1E1E]">2027 New Year Prediction add-on · +₹299</p>}
               </div>
               <button onClick={() => setViewOrder(null)} className="h-10 w-10 bg-white border border-slate-200 rounded-full flex items-center justify-center hover:bg-slate-100 transition-all text-slate-400">
                 <X size={20}/>

@@ -2,7 +2,7 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 import Razorpay from "razorpay";
-import { getCheckoutAmount, getCheckoutPlanByReportType, supportsUrgentDelivery } from "@/lib/checkout-plans";
+import { getCheckoutAmount, getCheckoutPlanByReportType, supportsUrgentDelivery, supportsNewYearPrediction } from "@/lib/checkout-plans";
 import { isApproximateBirthTimeRange } from "@/lib/birth-time";
 import { CheckoutRecovery, RECOVERY_CONSENT_TEXT, RECOVERY_DELAY_MS, hashRecoveryToken, isRecoveryCheckoutEnabled, recoveryEnvironment, isWhatsAppOptedOut, normalizeWhatsAppPhone } from "@/lib/checkout-recovery";
 import { connectDB } from "@/lib/mongodb";
@@ -27,6 +27,9 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid delivery selection" }, { status: 400 });
     }
     const urgentDelivery = form.urgentDelivery === true;
+    if (form.newYearPrediction !== undefined && typeof form.newYearPrediction !== "boolean") return NextResponse.json({ error: "Invalid add-on selection" }, { status: 400 });
+    const newYearPrediction = form.newYearPrediction === true;
+    if (newYearPrediction && !supportsNewYearPrediction(checkoutPlan)) return NextResponse.json({ error: "Add-on unavailable" }, { status: 400 });
     if (urgentDelivery && !supportsUrgentDelivery(checkoutPlan)) {
       return NextResponse.json({ error: "Urgent delivery is unavailable for this plan" }, { status: 400 });
     }
@@ -41,6 +44,7 @@ export async function POST(req: Request) {
       ...form,
       reportType: checkoutPlan.reportType,
       urgentDelivery,
+      newYearPrediction,
       tobAccuracy: form.tobAccuracy === "approximate" ? "approximate" : "exact",
       tob: form.tobAccuracy === "approximate" ? "" : form.tob,
       tobApproximateRange: form.tobAccuracy === "approximate" ? form.tobApproximateRange : "",
@@ -65,7 +69,7 @@ export async function POST(req: Request) {
     }
 
     const options = {
-      amount: getCheckoutAmount(checkoutPlan, urgentDelivery) * 100,
+      amount: getCheckoutAmount(checkoutPlan, urgentDelivery, newYearPrediction) * 100,
       currency: "INR",
       receipt: `receipt_${Date.now()}`,
       notes: {

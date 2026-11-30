@@ -11,6 +11,7 @@ type Receipt = {
   reportType: string;
   amount: number;
   urgentDelivery?: boolean;
+  newYearPrediction?: boolean;
   orderId: string;
   paymentId: string | null;
 };
@@ -214,6 +215,7 @@ export default function SuccessPage() {
                       <dt className="text-sm text-[#6B4423]">{copy.amount}</dt>
                       <dd className="ml-auto text-xl font-semibold tabular-nums text-[#2A1400]">{formatAmount(receipt.amount)}</dd>
                     </div>
+                    {receipt.newYearPrediction && <div className="flex items-center justify-between gap-3 py-3.5"><dt className="text-sm text-[#6B4423]">Add-on</dt><dd className="text-right text-sm font-semibold text-[#8B1E1E]">2027 New Year Prediction (+₹299)</dd></div>}
                     {receipt.urgentDelivery && (
                       <div className="flex items-center gap-3 py-3.5 sm:gap-4">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#8B1E1E]"><Clock3 size={18} aria-hidden="true" /></span>

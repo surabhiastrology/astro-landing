@@ -7,7 +7,7 @@ import Redis from "ioredis";
 import Razorpay from "razorpay";
 import { buildOrderConfirmationEmail } from "@/lib/order-confirmation-email";
 import { formatBirthTime } from "@/lib/birth-time";
-import { getCheckoutAmount, getCheckoutPlanByReportType, planIncludesWhatsAppQuestion, supportsUrgentDelivery } from "@/lib/checkout-plans";
+import { getCheckoutAmount, getCheckoutPlanByReportType, planIncludesWhatsAppQuestion, supportsUrgentDelivery, supportsNewYearPrediction } from "@/lib/checkout-plans";
 import { getPaymentWhatsAppTemplate } from "@/lib/payment-whatsapp-template";
 import { getWhatsAppSenderCredentials } from "@/lib/whatsappEnvironment";
 import { markRecoveredOrder } from "@/lib/checkout-recovery";
@@ -65,6 +65,7 @@ const OrderSchema = new mongoose.Schema({
   amount: { type: Number, required: true },
   reportType: { type: String },
   urgentDelivery: { type: Boolean, default: false },
+  newYearPrediction: { type: Boolean, default: false },
   isTestOrder: { type: Boolean, default: false },
   recoveredFromCart: { type: Boolean, default: false },
   attribution: {
@@ -196,6 +197,7 @@ export async function POST(req: Request) {
       const formData = typeof savedFormData === "string" ? JSON.parse(savedFormData) : null;
       const checkoutPlan = getCheckoutPlanByReportType(formData?.reportType);
       const urgentDelivery = formData?.urgentDelivery === true;
+      const newYearPrediction = formData?.newYearPrediction === true;
       const isTestOrder = process.env.VERCEL_ENV === "preview";
       const recoveredFromCart = typeof gatewayOrder.notes?.recoverySourceHash === "string"
         && /^[a-f0-9]{64}$/.test(gatewayOrder.notes.recoverySourceHash);
@@ -203,8 +205,9 @@ export async function POST(req: Request) {
       if (
         !checkoutPlan ||
         (urgentDelivery && !supportsUrgentDelivery(checkoutPlan)) ||
+        (newYearPrediction && !supportsNewYearPrediction(checkoutPlan)) ||
         gatewayOrder.currency !== "INR" ||
-        Number(gatewayOrder.amount) !== getCheckoutAmount(checkoutPlan, urgentDelivery) * 100 ||
+        Number(gatewayOrder.amount) !== getCheckoutAmount(checkoutPlan, urgentDelivery, newYearPrediction) * 100 ||
         Number(amountPaise) !== Number(gatewayOrder.amount)
       ) {
         return NextResponse.json({ error: "Payment does not match this order." }, { status: 400 });
@@ -218,6 +221,7 @@ export async function POST(req: Request) {
           amount: amountPaise / 100,
           reportType: checkoutPlan.reportType,
           urgentDelivery,
+          newYearPrediction,
           isTestOrder,
           recoveredFromCart,
           attribution,
@@ -238,7 +242,7 @@ export async function POST(req: Request) {
         // Update existing pending order
         await Order.updateOne(
           { _id: order._id },
-          { $set: { status: "Paid", paymentId, challenge: formData.challenge, urgentDelivery, isTestOrder, recoveredFromCart, attribution, ...(urgentDelivery ? { deliveryDueAt: new Date(Date.now() + 24 * 60 * 60 * 1000) } : {}) } }
+          { $set: { status: "Paid", paymentId, challenge: formData.challenge, urgentDelivery, newYearPrediction, isTestOrder, recoveredFromCart, attribution, ...(urgentDelivery ? { deliveryDueAt: new Date(Date.now() + 24 * 60 * 60 * 1000) } : {}) } }
         );
       }
       await markRecoveredOrder(typeof gatewayOrder.notes?.recoverySourceHash === "string" ? gatewayOrder.notes.recoverySourceHash : undefined, razorpayOrderId, amountPaise / 100);
@@ -305,6 +309,7 @@ async function triggerNotifications(order: any) {
         reportType: order.reportType,
         amount: order.amount,
         urgentDelivery: order.urgentDelivery,
+        newYearPrediction: order.newYearPrediction,
         orderId: order.orderId,
         paymentId: order.paymentId,
         language: order.customer.language,
@@ -336,6 +341,7 @@ async function triggerNotifications(order: any) {
                 <tr><td style="padding: 5px 0; color: #666;">Amount Paid:</td><td style="padding: 5px 0; font-weight: bold; text-align: right; color: #1B4D30;">₹${order.amount}</td></tr>
                 <tr><td style="padding: 5px 0; color: #666;">Order Source:</td><td style="padding: 5px 0; font-weight: bold; text-align: right;">${orderSourceLabel(order.attribution)}</td></tr>
                 ${order.urgentDelivery ? '<tr><td style="padding: 5px 0; color: #666;">Delivery:</td><td style="padding: 5px 0; font-weight: bold; text-align: right; color: #8B1E1E;">Urgent — within 24 hours (+₹199)</td></tr>' : ''}
+                ${order.newYearPrediction ? '<tr><td style="padding: 5px 0; color: #666;">Add-on:</td><td style="padding: 5px 0; font-weight: bold; text-align: right;">2027 New Year Prediction (+₹299)</td></tr>' : ''}
               </table>
             </div>
 

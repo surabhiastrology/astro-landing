@@ -293,10 +293,10 @@ export default function NewLandingPage() {
           strokeWidth={1.8}
         />
         <span className="announcement-text-shimmer whitespace-nowrap lg:hidden">
-          Premium Kundali ₹999 + FREE Question
+          2027 Prediction add-on · ₹299 ✨
         </span>
         <span className="announcement-text-shimmer hidden whitespace-nowrap lg:inline">
-          Premium Surbhi Kundali — ₹999 | Includes 1 FREE WhatsApp question
+          Discover your 2027 New Year Prediction · Optional Kundali add-on ₹299 ✨
         </span>
       </div>
       {/* ════════════════════════════════
@@ -338,6 +338,7 @@ export default function NewLandingPage() {
           </Link>
         </div>
       </nav>
+
 
       {/* ════════════════════════════════
           KUNDALI HERO
@@ -744,6 +745,15 @@ export default function NewLandingPage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-[#fff7e7] px-5 py-8 text-center text-[#3b2012] sm:py-12">
+        <div className="mx-auto max-w-3xl rounded-3xl border border-[#dfbf7a] bg-gradient-to-br from-[#fffdf7] to-[#f5e5c4] px-6 py-8 shadow-lg">
+          <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#8b1e1e]">A new year, a clearer path ✨</span>
+          <h2 className="mt-3 text-2xl font-semibold sm:text-3xl">Your 2027 New Year Prediction</h2>
+          <p className="mx-auto mt-3 max-w-xl leading-7">Explore the year ahead, the opportunities to look out for and the areas of life where you may wish to focus. Add this prediction to your Kundali at checkout for ₹299.</p>
+          <Link href={kundaliCheckoutHref} className="mt-5 inline-block rounded-full bg-[#8b1e1e] px-6 py-3 font-semibold text-white">Explore with my Kundali</Link>
         </div>
       </section>
 

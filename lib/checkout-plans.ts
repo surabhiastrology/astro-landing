@@ -212,14 +212,20 @@ const CHECKOUT_PLANS: readonly CheckoutPlan[] = [
 export const DEFAULT_CHECKOUT_PLAN = CHECKOUT_PLANS[0];
 
 export const URGENT_DELIVERY_FEE_INR = 199;
+export const NEW_YEAR_PREDICTION_FEE_INR = 299;
+
+export function supportsNewYearPrediction(plan: CheckoutPlan) {
+  return supportsUrgentDelivery(plan);
+}
 
 export function supportsUrgentDelivery(plan: CheckoutPlan) {
   return plan.service === "Premium Personalized Kundali" ||
     (plan.service === "Surbhi Kundali" && plan.plan !== "With Call");
 }
 
-export function getCheckoutAmount(plan: CheckoutPlan, urgentDelivery: boolean) {
-  return plan.amount + (urgentDelivery && supportsUrgentDelivery(plan) ? URGENT_DELIVERY_FEE_INR : 0);
+export function getCheckoutAmount(plan: CheckoutPlan, urgentDelivery: boolean, newYearPrediction = false) {
+  return plan.amount + (urgentDelivery && supportsUrgentDelivery(plan) ? URGENT_DELIVERY_FEE_INR : 0) +
+    (newYearPrediction && supportsNewYearPrediction(plan) ? NEW_YEAR_PREDICTION_FEE_INR : 0);
 }
 
 // WhatsApp list rows historically use p1/p2/p3/p4 for every service. Resolve

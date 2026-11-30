@@ -4,7 +4,7 @@ import mongoose from "mongoose";
 import { Resend } from "resend";
 import Redis from "ioredis";
 import Razorpay from "razorpay";
-import { getCheckoutAmount, getCheckoutPlanByReportType, planIncludesWhatsAppQuestion, supportsUrgentDelivery } from "@/lib/checkout-plans";
+import { getCheckoutAmount, getCheckoutPlanByReportType, planIncludesWhatsAppQuestion, supportsUrgentDelivery, supportsNewYearPrediction } from "@/lib/checkout-plans";
 import { buildOrderConfirmationEmail } from "@/lib/order-confirmation-email";
 import { formatBirthTime } from "@/lib/birth-time";
 import { getPaymentWhatsAppTemplate } from "@/lib/payment-whatsapp-template";
@@ -39,6 +39,7 @@ const OrderSchema = new mongoose.Schema({
   amount: { type: Number, required: true },
   reportType: { type: String },
   urgentDelivery: { type: Boolean, default: false },
+  newYearPrediction: { type: Boolean, default: false },
   isTestOrder: { type: Boolean, default: false },
   recoveredFromCart: { type: Boolean, default: false },
   attribution: {
@@ -172,7 +173,8 @@ export async function POST(req: Request) {
       : null;
     const checkoutPlan = getCheckoutPlanByReportType(savedForm?.reportType);
     const urgentDelivery = savedForm?.urgentDelivery === true;
-    const expectedAmount = checkoutPlan ? getCheckoutAmount(checkoutPlan, urgentDelivery) : 0;
+    const newYearPrediction = savedForm?.newYearPrediction === true;
+    const expectedAmount = checkoutPlan ? getCheckoutAmount(checkoutPlan, urgentDelivery, newYearPrediction) : 0;
 
     if (
       gatewayOrder.id !== razorpay_order_id ||
@@ -182,6 +184,7 @@ export async function POST(req: Request) {
       gatewayPayment.currency !== "INR" ||
       !checkoutPlan ||
       (urgentDelivery && !supportsUrgentDelivery(checkoutPlan)) ||
+      (newYearPrediction && !supportsNewYearPrediction(checkoutPlan)) ||
       Number(gatewayOrder.amount) !== expectedAmount * 100 ||
       Number(gatewayPayment.amount) !== expectedAmount * 100
     ) {
@@ -213,6 +216,7 @@ export async function POST(req: Request) {
       amount: finalAmount,
       reportType: trustedForm.reportType,
       urgentDelivery,
+      newYearPrediction,
       isTestOrder,
       recoveredFromCart,
       attribution,
@@ -288,6 +292,7 @@ export async function POST(req: Request) {
           reportType: trustedForm.reportType,
           amount: finalAmount,
           urgentDelivery,
+          newYearPrediction,
           orderId: razorpay_order_id,
           paymentId: razorpay_payment_id,
           language: trustedForm.language,
@@ -317,6 +322,7 @@ export async function POST(req: Request) {
                   <tr><td style="padding: 5px 0; color: #666;">Amount Paid:</td><td style="padding: 5px 0; font-weight: bold; text-align: right; color: #1B4D30;">₹${finalAmount}</td></tr>
                   <tr><td style="padding: 5px 0; color: #666;">Order Source:</td><td style="padding: 5px 0; font-weight: bold; text-align: right;">${attribution.source}</td></tr>
                   ${urgentDelivery ? '<tr><td style="padding: 5px 0; color: #666;">Delivery:</td><td style="padding: 5px 0; font-weight: bold; text-align: right; color: #8B1E1E;">Urgent — within 24 hours (+₹199)</td></tr>' : ''}
+                  ${newYearPrediction ? '<tr><td style="padding: 5px 0; color: #666;">Add-on:</td><td style="padding: 5px 0; font-weight: bold; text-align: right;">2027 New Year Prediction (+₹299)</td></tr>' : ''}
                 </table>
               </div>
 

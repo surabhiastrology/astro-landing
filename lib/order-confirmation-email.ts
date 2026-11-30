@@ -3,6 +3,7 @@ type ConfirmationEmailInput = {
   reportType: string;
   amount: number;
   urgentDelivery?: boolean;
+  newYearPrediction?: boolean;
   orderId: string;
   paymentId: string;
   language?: string;
@@ -68,6 +69,7 @@ export function buildOrderConfirmationEmail(order: ConfirmationEmailInput) {
                 <tr><td style="padding:6px 0;color:#6b5b4d;">${isHindi ? "रिपोर्ट" : "Report"}</td><td style="padding:6px 0;text-align:right;font-weight:bold;">${reportType}</td></tr>
                 <tr><td style="padding:6px 0;color:#6b5b4d;">${isHindi ? "भुगतान" : "Amount paid"}</td><td style="padding:6px 0;text-align:right;font-weight:bold;">${amount}</td></tr>
                 ${order.urgentDelivery ? `<tr><td style="padding:6px 0;color:#6b5b4d;">${isHindi ? "डिलीवरी" : "Delivery"}</td><td style="padding:6px 0;text-align:right;font-weight:bold;color:#8b1e1e;">${isHindi ? "24 घंटे के भीतर (+₹199)" : "Within 24 hours (+₹199)"}</td></tr>` : ""}
+                ${order.newYearPrediction ? `<tr><td style="padding:6px 0;color:#6b5b4d;">Add-on</td><td style="padding:6px 0;text-align:right;font-weight:bold;">2027 New Year Prediction (+₹299)</td></tr>` : ""}
                 <tr><td style="padding:6px 0;color:#6b5b4d;">${isHindi ? "ऑर्डर संदर्भ" : "Order reference"}</td><td style="padding:6px 0;text-align:right;font-size:12px;word-break:break-all;">${orderId}</td></tr>
                 <tr><td style="padding:6px 0;color:#6b5b4d;">${isHindi ? "भुगतान संदर्भ" : "Payment reference"}</td><td style="padding:6px 0;text-align:right;font-size:12px;word-break:break-all;">${paymentId}</td></tr>
               </table>
