@@ -870,6 +870,7 @@ function CheckoutContent() {
   const serviceName = checkoutPlan.service;
   const planName = checkoutPlan.plan;
   const checkoutPresentation = getCheckoutPresentation(serviceName, planName);
+  const isPremiumKundaliReport = checkoutPlan.whatsappSelection?.planId === "kundli_999";
 
   const hasStartedForm = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -1211,8 +1212,8 @@ function CheckoutContent() {
           <Image src={checkoutPresentation.image} alt={checkoutPresentation.imageAlt} className={checkoutPresentation.imageClassName} fill preload sizes="(max-width: 1023px) 100vw, 40vw" />
         </div>
         <div className="mb-3 inline-block rounded-md bg-[#8B1E1E]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B1E1E]">Order Summary</div>
-        <h2 className="mb-2 font-serif text-2xl font-bold text-[#2A1400] lg:text-[30px]">{serviceName}</h2>
-        <h3 className="mb-4 text-base font-bold uppercase tracking-wide text-[#C8A84B]">Plan: {cleanPlanName}</h3>
+        <h2 className="mb-2 font-serif text-2xl font-bold text-[#2A1400] lg:text-[30px]">{isPremiumKundaliReport ? "Premium Surabhi Kundali" : serviceName}</h2>
+        <h3 className="mb-4 text-base font-bold uppercase tracking-wide text-[#C8A84B]">Plan: {isPremiumKundaliReport ? "10 Year Report + 1 Free WhatsApp Question" : cleanPlanName}</h3>
         <ul className="mt-5 space-y-3 text-sm text-[#2A1400]">
           {checkoutPresentation.benefits.map((benefit) => (
             <li key={benefit} className="flex items-center gap-2.5 font-medium">
@@ -1224,6 +1225,12 @@ function CheckoutContent() {
               <span>{benefit}</span>
             </li>
           ))}
+          {isPremiumKundaliReport && (
+            <li className="flex items-center gap-2.5 font-medium">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#C8A84B] text-white" aria-hidden="true">✓</span>
+              <span>Your question personally answered by Surbhi ji</span>
+            </li>
+          )}
         </ul>
         <div className="my-5 h-px bg-[#E8D8B8]" />
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -1250,7 +1257,7 @@ function CheckoutContent() {
           </span>
           <div>
             <p className="text-sm font-semibold text-[#2A1400]">{selectedUrgentDelivery ? "Priority report delivery on WhatsApp" : checkoutPresentation.deliveryTitle}</p>
-            <p className="mt-0.5 text-xs leading-4 text-[#6B7280]">{selectedUrgentDelivery ? "Within 24 hours of confirmed payment." : checkoutPresentation.deliveryDetail}</p>
+            <p className="mt-0.5 text-xs leading-4 text-[#6B7280]">{selectedUrgentDelivery ? "Within 24 hours of confirmed payment." : isPremiumKundaliReport ? "Your report will be sent to your WhatsApp number once it is ready." : checkoutPresentation.deliveryDetail}</p>
           </div>
         </div>
       </div>
