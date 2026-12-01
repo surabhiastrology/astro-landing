@@ -65,6 +65,28 @@ body::before {
   animation: auto-shine 2.5s infinite linear; 
 }
 
+@property --addon-trail-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes addon-border-trail { to { --addon-trail-angle: 360deg; } }
+.new-year-addon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 3px;
+  pointer-events: none;
+  background: conic-gradient(from var(--addon-trail-angle), transparent 0deg, transparent 275deg, #b67a20 305deg, #fff2ad 330deg, #d5a64c 345deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: addon-border-trail 5s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .new-year-addon::before { animation: none; } }
+
 /* The 2027 heading retains a solid fallback and honours reduced motion. */
 @keyframes prediction-title-shimmer {
   0%, 20% { background-position: 150% 50%; }
