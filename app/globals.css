@@ -82,6 +82,15 @@ body::before {
 .prediction-year { position: relative; display: inline-block; color: #bd8840; }
 .prediction-year svg { position: absolute; left: 0; bottom: -0.13em; width: 100%; height: 0.14em; }
 .prediction-frame-image { clip-path: url(#prediction-image-clip); }
+.prediction-topics > li { border-color: rgba(214, 167, 97, 0.6); }
+.prediction-topics > li:nth-child(odd) { border-right-width: 1px; }
+.prediction-topics > li:nth-child(-n+4) { border-bottom-width: 1px; }
+@media (min-width: 640px) {
+  .prediction-topics > li:nth-child(odd) { border-right-width: 0; }
+  .prediction-topics > li:nth-child(-n+4) { border-bottom-width: 0; }
+  .prediction-topics > li:not(:nth-child(3n)) { border-right-width: 1px; }
+  .prediction-topics > li:nth-child(-n+3) { border-bottom-width: 1px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .prediction-title-text { animation: none; background: none; -webkit-text-fill-color: currentColor; }
 }
