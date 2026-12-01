@@ -22,7 +22,6 @@ import {
   CalendarDays,
   Coins,
   FileText,
-  Flower2,
   Gift,
   GraduationCap,
   Heart,
@@ -1174,21 +1173,24 @@ export default function NewLandingPage() {
       {/* Premium report product and pricing */}
       <PremiumReportSection checkoutHref={kundaliCheckoutHref} />
 
-      <section aria-labelledby="new-year-title" className="relative isolate overflow-hidden border-y border-[#E8D8B8] bg-[#fbf1e4] px-5 py-14 sm:px-8 lg:py-20">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 h-72 w-72 rounded-full border border-[#d49a45]/40 sm:h-96 sm:w-96"><div className="absolute inset-7 rounded-full border border-[#d49a45]/30" /><div className="absolute inset-14 rounded-full border border-[#d49a45]/25" /><span className="absolute bottom-14 left-10 text-4xl text-[#c78b36]/50">✧</span></div>
-        <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-14 h-48 w-[32rem] rotate-[-12deg] rounded-[100%] border-t border-[#d49a45]/50" />
-        <Flower2 aria-hidden="true" strokeWidth={0.8} className="pointer-events-none absolute -bottom-5 left-2 h-28 w-28 text-[#d49a45]/45 sm:h-36 sm:w-36" />
-        <div className="relative mx-auto grid max-w-[1400px] items-center gap-10 lg:grid-cols-[0.82fr_1fr] lg:gap-14 xl:gap-16">
-          <div className="relative mx-auto w-full max-w-[540px] rounded-[3rem] border-2 border-[#c78b36] bg-[#fff8e9] p-1.5 shadow-[0_16px_45px_rgba(85,45,15,0.12)] sm:p-2">
-            <div className="overflow-hidden rounded-[2.5rem] border border-[#e3b865]">
-              <Image src="/new-year-2027-prediction.webp" alt="A woman looks hopefully toward the sunrise, with the words 2027 New Year Prediction" width={1100} height={1100} sizes="(max-width: 1023px) 90vw, 540px" className="aspect-square w-full object-cover" />
-            </div>
+      <section aria-labelledby="new-year-title" className="prediction-section relative isolate overflow-hidden border-y border-[#E8D8B8] bg-[#fbf1e4] px-5 py-10 sm:px-8 lg:py-12">
+        <svg aria-hidden="true" viewBox="0 0 1440 680" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full text-[#d4933f]" fill="none" stroke="currentColor" strokeWidth="0.75" opacity=".48">
+          <path d="M-95 230C15 82 140 14 336-12M-85 238C31 93 149 26 340-3M1130 692c151-12 264-74 351-169M1140 699c153-12 265-72 349-169" />
+          <g transform="translate(1400 -15)"><circle r="175"/><circle r="150"/><circle r="105"/><circle r="24"/><path d="M-175 0H175M0 -175V175M-124-124 124 124M124-124-124 124M-162-67 162 67M-162 67 162-67M-67-162 67 162M67-162-67 162"/><path d="M-12 0H12M0-12V12" strokeWidth="2"/></g>
+          <path d="M27 647c22-2 32-17 34-35 3 18 13 33 35 35-12 6-24 7-35 0-11 7-23 6-34 0Zm34-1c-19-13-20-29-13-40 7 11 12 22 13 40Zm0 0c19-13 20-29 13-40-7 11-12 22-13 40Z" />
+          <path d="M81 69v14m-7-7h14M92 56v10m-5-5h10M1361 603v16m-8-8h16M1343 620v10m-5-5h10" />
+        </svg>
+        <div className="relative mx-auto grid max-w-[1280px] items-center gap-7 lg:grid-cols-[0.82fr_1fr] lg:gap-10 xl:gap-12">
+          <div className="prediction-frame relative mx-auto aspect-square w-full max-w-[500px] p-[7px]">
+            <svg aria-hidden="true" width="0" height="0" className="absolute"><defs><clipPath id="prediction-image-clip" clipPathUnits="objectBoundingBox"><path d="M .11,0 H .89 Q .95,0 .96,.045 Q 1,.055 1,.11 V .89 Q 1,.945 .96,.955 Q .95,1 .89,1 H .11 Q .05,1 .04,.955 Q 0,.945 0,.89 V .11 Q 0,.055 .04,.045 Q .05,0 .11,0 Z" /></clipPath></defs></svg>
+            <Image src="/new-year-2027-prediction.webp" alt="A woman looks hopefully toward the sunrise, with the words 2027 New Year Prediction" width={1100} height={1100} sizes="(max-width: 1023px) 90vw, 500px" className="prediction-frame-image aspect-square w-full object-cover" />
+            <svg aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" fill="none"><path d="M110 3H890Q950 3 960 45Q997 55 997 110V890Q997 945 960 955Q950 997 890 997H110Q50 997 40 955Q3 945 3 890V110Q3 55 40 45Q50 3 110 3Z" stroke="#bf801f" strokeWidth="4"/><path d="M112 10H888Q942 10 952 51Q990 61 990 112V888Q990 939 952 949Q942 990 888 990H112Q58 990 48 949Q10 939 10 888V112Q10 61 48 51Q58 10 112 10Z" stroke="#ebc77d" strokeWidth="2"/></svg>
           </div>
           <div className="text-[#35150e]">
             <span className="inline-flex items-center gap-3 rounded-full border-2 border-[#d8a14b] bg-[#850e19] px-5 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#fff6e8] sm:text-sm"><span aria-hidden="true" className="text-xl leading-none text-[#f2c76d]">✦</span> Your year ahead</span>
-            <h2 id="new-year-title" className="mt-5 font-serif text-[clamp(2.6rem,4.8vw,4.7rem)] font-semibold leading-[1.08] tracking-tight text-[#800c18]">A clearer path for <span className="text-[#bd8840]">2027</span></h2>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed sm:text-xl">Explore the year ahead with a personalized New Year prediction alongside your Kundali.</p>
-            <ul className="mt-8 grid grid-cols-2 sm:grid-cols-3">
+            <h2 id="new-year-title" className="prediction-title mt-3 font-serif text-[clamp(2.35rem,4.3vw,4.25rem)] font-semibold leading-[1.08] tracking-tight"><span className="prediction-title-text">A clearer path for </span><span className="prediction-year">2027<svg aria-hidden="true" viewBox="0 0 180 18" preserveAspectRatio="none"><path d="M2 15Q88 -6 178 14" fill="none" stroke="currentColor" strokeWidth="2" /></svg></span></h2>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed sm:text-lg">Explore the year ahead with a personalized New Year prediction alongside your Kundali.</p>
+            <ul className="mt-4 grid grid-cols-2 sm:grid-cols-3">
               {[
                 { label: "Career & Business", Icon: BriefcaseBusiness },
                 { label: "Money & Finance", Icon: Coins },
@@ -1196,15 +1198,9 @@ export default function NewLandingPage() {
                 { label: "Health & Wellness", Icon: HeartPulse },
                 { label: "Life Changes", Icon: Route },
                 { label: "Favourable Months", Icon: CalendarDays },
-              ].map(({ label, Icon }, index) => <li key={label} className={`flex flex-col items-center gap-2 px-2 py-4 text-center ${index < 4 ? "border-b border-[#d6a761]/60 sm:border-b-0" : ""} ${index < 3 ? "sm:border-b sm:border-[#d6a761]/60" : ""} ${index % 2 === 0 ? "border-r border-[#d6a761]/60 sm:border-r-0" : ""} ${index % 3 !== 2 ? "sm:border-r sm:border-[#d6a761]/60" : ""}`}><Icon aria-hidden="true" strokeWidth={1.5} className="h-9 w-9 text-[#b57828] sm:h-10 sm:w-10" /><span className="max-w-[130px] text-sm font-bold leading-tight sm:text-base">{label}</span></li>)}
+              ].map(({ label, Icon }, index) => <li key={label} className={`flex flex-col items-center gap-1 px-2 py-2.5 text-center ${index < 4 ? "border-b border-[#d6a761]/60 sm:border-b-0" : ""} ${index < 3 ? "sm:border-b sm:border-[#d6a761]/60" : ""} ${index % 2 === 0 ? "border-r border-[#d6a761]/60 sm:border-r-0" : ""} ${index % 3 !== 2 ? "sm:border-r sm:border-[#d6a761]/60" : ""}`}>{index === 4 ? <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-9 w-9 text-[#b57828] sm:h-10 sm:w-10"><path d="M7 39c0-9 24-7 24-13 0-5-16-3-16-8 0-4 7-5 14-5"/><path d="M29 18V5m0 0h11l-3 4 3 4H29"/></svg> : <Icon aria-hidden="true" strokeWidth={1.5} className="h-9 w-9 text-[#b57828] sm:h-10 sm:w-10" />}<span className="max-w-[130px] text-sm font-bold leading-tight sm:text-base">{label}</span></li>)}
             </ul>
-            <div className="mt-9 rounded-[1.8rem] border-2 border-[#d7a453] bg-gradient-to-br from-[#fff9ee] to-[#f9e7ca] p-1">
-              <div className="rounded-[1.45rem] border border-[#e7bd7a] px-5 py-6 text-center sm:px-8 sm:py-8">
-                <div aria-hidden="true" className="flex items-center justify-center gap-3 text-[#c58b32]"><span className="h-px w-16 bg-[#d8a351]" /><span className="text-2xl leading-none">✦</span><span className="h-px w-16 bg-[#d8a351]" /></div>
-                <h3 className="mt-3 font-serif text-2xl font-bold text-[#830e1a] sm:text-3xl">Discover what your year may hold</h3>
-                <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed sm:text-lg">Personal guidance for your opportunities, relationships and important changes.</p>
-              </div>
-            </div>
+            <Link href={kundaliCheckoutHref} className="hero-cta-shimmer relative mt-5 inline-flex min-h-[56px] w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-[#6f1119] via-[#8B1E1E] to-[#6f1119] px-6 py-3 text-center text-base font-semibold text-white shadow-[0_8px_20px_rgba(91,20,20,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8B1E1E] sm:text-lg">Explore my Kundali <ArrowRight aria-hidden="true" className="h-5 w-5" /></Link>
           </div>
         </div>
       </section>

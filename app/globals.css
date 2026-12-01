@@ -65,6 +65,27 @@ body::before {
   animation: auto-shine 2.5s infinite linear; 
 }
 
+/* The 2027 heading retains a solid fallback and honours reduced motion. */
+@keyframes prediction-title-shimmer {
+  0%, 20% { background-position: 150% 50%; }
+  75%, 100% { background-position: -50% 50%; }
+}
+.prediction-title-text {
+  color: #800c18;
+  background: linear-gradient(105deg, #800c18 30%, #bd783b 48%, #800c18 66%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: prediction-title-shimmer 6s ease-in-out infinite;
+}
+.prediction-year { position: relative; display: inline-block; color: #bd8840; }
+.prediction-year svg { position: absolute; left: 0; bottom: -0.13em; width: 100%; height: 0.14em; }
+.prediction-frame-image { clip-path: url(#prediction-image-clip); }
+@media (prefers-reduced-motion: reduce) {
+  .prediction-title-text { animation: none; background: none; -webkit-text-fill-color: currentColor; }
+}
+
 /* Continuous slow gold shimmer */
 @keyframes announcement-text-shimmer {
   0%, 20% { background-position: 100% 50%; }
