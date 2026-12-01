@@ -30,6 +30,7 @@ import {
   HeartPulse,
   Pause,
   Play,
+  Route,
   ShieldCheck,
   Star,
   Users,
@@ -1187,19 +1188,21 @@ export default function NewLandingPage() {
             <span className="inline-flex items-center gap-3 rounded-full border-2 border-[#d8a14b] bg-[#850e19] px-5 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#fff6e8] sm:text-sm"><span aria-hidden="true" className="text-xl leading-none text-[#f2c76d]">✦</span> Your year ahead</span>
             <h2 id="new-year-title" className="mt-5 font-serif text-[clamp(2.6rem,4.8vw,4.7rem)] font-semibold leading-[1.08] tracking-tight text-[#800c18]">A clearer path for <span className="text-[#bd8840]">2027</span></h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed sm:text-xl">Explore the year ahead with a personalized New Year prediction alongside your Kundali.</p>
-            <ul className="mt-8 grid grid-cols-2 gap-y-6 sm:grid-cols-4 sm:divide-x sm:divide-[#d6a761]/60">
+            <ul className="mt-8 grid grid-cols-2 sm:grid-cols-3">
               {[
-                { label: "Career & opportunities", Icon: BriefcaseBusiness },
-                { label: "Love & relationships", Icon: Heart },
-                { label: "Personal growth", Icon: Flower2 },
-                { label: "Your year ahead", Icon: CalendarDays },
-              ].map(({ label, Icon }) => <li key={label} className="flex flex-col items-center gap-2 px-2 text-center"><Icon aria-hidden="true" strokeWidth={1.5} className="h-9 w-9 text-[#b57828] sm:h-10 sm:w-10" /><span className="max-w-[130px] text-sm font-bold leading-tight sm:text-base">{label}</span></li>)}
+                { label: "Career & Business", Icon: BriefcaseBusiness },
+                { label: "Money & Finance", Icon: Coins },
+                { label: "Love & Marriage", Icon: Heart },
+                { label: "Health & Wellness", Icon: HeartPulse },
+                { label: "Life Changes", Icon: Route },
+                { label: "Favourable Months", Icon: CalendarDays },
+              ].map(({ label, Icon }, index) => <li key={label} className={`flex flex-col items-center gap-2 px-2 py-4 text-center ${index < 4 ? "border-b border-[#d6a761]/60 sm:border-b-0" : ""} ${index < 3 ? "sm:border-b sm:border-[#d6a761]/60" : ""} ${index % 2 === 0 ? "border-r border-[#d6a761]/60 sm:border-r-0" : ""} ${index % 3 !== 2 ? "sm:border-r sm:border-[#d6a761]/60" : ""}`}><Icon aria-hidden="true" strokeWidth={1.5} className="h-9 w-9 text-[#b57828] sm:h-10 sm:w-10" /><span className="max-w-[130px] text-sm font-bold leading-tight sm:text-base">{label}</span></li>)}
             </ul>
             <div className="mt-9 rounded-[1.8rem] border-2 border-[#d7a453] bg-gradient-to-br from-[#fff9ee] to-[#f9e7ca] p-1">
               <div className="rounded-[1.45rem] border border-[#e7bd7a] px-5 py-6 text-center sm:px-8 sm:py-8">
                 <div aria-hidden="true" className="flex items-center justify-center gap-3 text-[#c58b32]"><span className="h-px w-16 bg-[#d8a351]" /><span className="text-2xl leading-none">✦</span><span className="h-px w-16 bg-[#d8a351]" /></div>
-                <h3 className="mt-3 font-serif text-2xl font-bold text-[#830e1a] sm:text-3xl">Understand your year with confidence</h3>
-                <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed sm:text-lg">Discover the opportunities, relationships and personal growth that may shape your 2027.</p>
+                <h3 className="mt-3 font-serif text-2xl font-bold text-[#830e1a] sm:text-3xl">Discover what your year may hold</h3>
+                <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed sm:text-lg">Personal guidance for your opportunities, relationships and important changes.</p>
               </div>
             </div>
           </div>
