@@ -19,8 +19,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   BriefcaseBusiness,
+  CalendarDays,
   Coins,
   FileText,
+  Flower2,
   Gift,
   GraduationCap,
   Heart,
@@ -748,25 +750,35 @@ export default function NewLandingPage() {
         </div>
       </section>
 
-      <section aria-labelledby="new-year-title" className="overflow-hidden border-y border-[#E8D8B8] bg-[#FCF7EE] px-4 py-14 sm:px-6 lg:py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2 lg:gap-16">
-          <div className="relative mx-auto w-full max-w-[480px]">
-            <div className="absolute -inset-2 rounded-[2rem] border border-[#D7B570]/60" aria-hidden="true" />
-            <Image src="/new-year-2027-prediction.webp" alt="A woman looks hopefully toward the sunrise, with the words 2027 New Year Prediction" width={1100} height={1100} sizes="(max-width: 1023px) 90vw, 480px" className="relative aspect-square w-full rounded-[1.6rem] object-cover shadow-[0_18px_45px_rgba(85,45,15,0.16)]" />
-          </div>
-          <div className="text-[#2A1400]">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#DCBE7B] bg-[#FFF9EC] px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[#8B1E1E]"><Star className="h-4 w-4" aria-hidden="true" /> A special add-on for 2027</span>
-            <h2 id="new-year-title" className="section-title mt-5 text-3xl leading-tight sm:text-4xl">Step into 2027 with <span className="text-[#A3631D]">greater clarity</span></h2>
-            <p className="mt-4 text-base leading-7 text-[#5C4029] sm:text-lg">Add a New Year Prediction to your Kundali and explore what the year ahead may hold for the parts of life that matter most to you.</p>
-            <ul className="mt-6 grid gap-3 text-sm font-medium text-[#4A2E10] sm:grid-cols-2 sm:text-base">
-              {["Career and opportunities", "Relationships and personal life", "Growth and important focus areas", "Guidance for the year ahead"].map((item) => <li key={item} className="flex items-start gap-2"><Star className="mt-1 h-4 w-4 shrink-0 text-[#B88732]" aria-hidden="true" /><span>{item}</span></li>)}
-            </ul>
-            <div className="mt-7 rounded-2xl border border-[#E2CA99] bg-[#FFF9ED] p-4 sm:p-5">
-              <p className="text-sm font-semibold text-[#8B1E1E]">Optional with your Kundali</p>
-              <p className="mt-1 text-2xl font-bold text-[#2A1400]">Add for ₹299</p>
-              <p className="mt-1 text-sm leading-6 text-[#6B543E]">Select the 2027 prediction at checkout. This is an add-on to your Kundali, not a separate order.</p>
+      <section aria-labelledby="new-year-title" className="relative isolate overflow-hidden border-y border-[#E8D8B8] bg-[#fbf1e4] px-5 py-14 sm:px-8 lg:py-20">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 h-72 w-72 rounded-full border border-[#d49a45]/40 sm:h-96 sm:w-96"><div className="absolute inset-7 rounded-full border border-[#d49a45]/30" /><div className="absolute inset-14 rounded-full border border-[#d49a45]/25" /><span className="absolute bottom-14 left-10 text-4xl text-[#c78b36]/50">✧</span></div>
+        <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-14 h-48 w-[32rem] rotate-[-12deg] rounded-[100%] border-t border-[#d49a45]/50" />
+        <Flower2 aria-hidden="true" strokeWidth={0.8} className="pointer-events-none absolute -bottom-5 left-2 h-28 w-28 text-[#d49a45]/45 sm:h-36 sm:w-36" />
+        <div className="relative mx-auto grid max-w-[1400px] items-center gap-10 lg:grid-cols-[0.82fr_1fr] lg:gap-14 xl:gap-16">
+          <div className="relative mx-auto w-full max-w-[540px] rounded-[3rem] border-2 border-[#c78b36] bg-[#fff8e9] p-1.5 shadow-[0_16px_45px_rgba(85,45,15,0.12)] sm:p-2">
+            <div className="overflow-hidden rounded-[2.5rem] border border-[#e3b865]">
+              <Image src="/new-year-2027-prediction.webp" alt="A woman looks hopefully toward the sunrise, with the words 2027 New Year Prediction" width={1100} height={1100} sizes="(max-width: 1023px) 90vw, 540px" className="aspect-square w-full object-cover" />
             </div>
-            <Link href={kundaliCheckoutHref} className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#8B1E1E] px-7 py-3 font-semibold text-white shadow-md transition-colors hover:bg-[#6d1717] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8B1E1E]">Choose your Kundali <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          </div>
+          <div className="text-[#35150e]">
+            <span className="inline-flex items-center gap-3 rounded-full border-2 border-[#d8a14b] bg-[#850e19] px-5 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#fff6e8] sm:text-sm"><span aria-hidden="true" className="text-xl leading-none text-[#f2c76d]">✦</span> Your year ahead</span>
+            <h2 id="new-year-title" className="mt-5 font-serif text-[clamp(2.6rem,4.8vw,4.7rem)] font-semibold leading-[1.08] tracking-tight text-[#800c18]">A clearer path for <span className="text-[#bd8840]">2027</span></h2>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed sm:text-xl">Explore the year ahead with a personalized New Year prediction alongside your Kundali.</p>
+            <ul className="mt-8 grid grid-cols-2 gap-y-6 sm:grid-cols-4 sm:divide-x sm:divide-[#d6a761]/60">
+              {[
+                { label: "Career & opportunities", Icon: BriefcaseBusiness },
+                { label: "Love & relationships", Icon: Heart },
+                { label: "Personal growth", Icon: Flower2 },
+                { label: "Your year ahead", Icon: CalendarDays },
+              ].map(({ label, Icon }) => <li key={label} className="flex flex-col items-center gap-2 px-2 text-center"><Icon aria-hidden="true" strokeWidth={1.5} className="h-9 w-9 text-[#b57828] sm:h-10 sm:w-10" /><span className="max-w-[130px] text-sm font-bold leading-tight sm:text-base">{label}</span></li>)}
+            </ul>
+            <div className="mt-9 rounded-[1.8rem] border-2 border-[#d7a453] bg-gradient-to-br from-[#fff9ee] to-[#f9e7ca] p-1">
+              <div className="rounded-[1.45rem] border border-[#e7bd7a] px-5 py-6 text-center sm:px-8 sm:py-8">
+                <div aria-hidden="true" className="flex items-center justify-center gap-3 text-[#c58b32]"><span className="h-px w-16 bg-[#d8a351]" /><span className="text-2xl leading-none">✦</span><span className="h-px w-16 bg-[#d8a351]" /></div>
+                <h3 className="mt-3 font-serif text-2xl font-bold text-[#830e1a] sm:text-3xl">Understand your year with confidence</h3>
+                <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed sm:text-lg">Discover the opportunities, relationships and personal growth that may shape your 2027.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
