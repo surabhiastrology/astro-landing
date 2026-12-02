@@ -12,6 +12,7 @@ import { getPaymentWhatsAppTemplate } from "@/lib/payment-whatsapp-template";
 import { getWhatsAppSenderCredentials } from "@/lib/whatsappEnvironment";
 import { markRecoveredOrder } from "@/lib/checkout-recovery";
 import { attributionFromRazorpayNotes, orderSourceLabel } from "@/lib/order-attribution";
+import { enqueueMetaPurchase } from "@/lib/meta-purchase-queue";
 
 // ==========================================
 // 1. INITIALIZE SERVICES (With Caching)
@@ -184,7 +185,7 @@ export async function POST(req: Request) {
 
       await connectDB();
       const order = await Order.findOne({ orderId: razorpayOrderId });
-      if (order?.status === "Paid") {
+      if (order?.status === "Paid" && process.env.META_PURCHASE_ENABLED !== "true") {
         return NextResponse.json({ status: "already_processed" }, { status: 200 });
       }
 
@@ -211,6 +212,19 @@ export async function POST(req: Request) {
         Number(amountPaise) !== Number(gatewayOrder.amount)
       ) {
         return NextResponse.json({ error: "Payment does not match this order." }, { status: 400 });
+      }
+
+      let trackingQueueFailed = false;
+      try {
+        await enqueueMetaPurchase({ orderId: razorpayOrderId, amountPaise: Number(amountPaise), eventTime: Number(event.payload.payment.entity.created_at), email: formData?.email, phone: formData?.phone });
+      } catch {
+        // Tracking must not prevent the paid order and notifications from being saved.
+        console.error("Could not queue Meta purchase from Razorpay webhook");
+        trackingQueueFailed = true;
+      }
+      if (order?.status === "Paid") {
+        if (trackingQueueFailed) return NextResponse.json({ error: "Tracking queue unavailable" }, { status: 503 });
+        return NextResponse.json({ status: "already_processed" }, { status: 200 });
       }
 
       if (!order) {
@@ -250,6 +264,7 @@ export async function POST(req: Request) {
       // 2. TRIGGER NOTIFICATIONS
       const finalOrder = await Order.findOne({ orderId: razorpayOrderId }).lean();
       await triggerNotifications(finalOrder);
+      if (trackingQueueFailed) return NextResponse.json({ error: "Tracking queue unavailable" }, { status: 503 });
     }
 
     return NextResponse.json({ status: "ok" }, { status: 200 });
