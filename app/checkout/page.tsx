@@ -1228,7 +1228,11 @@ function CheckoutContent() {
           ))}
           {isPremiumKundaliReport && (
             <li className="flex items-center gap-2.5 font-medium">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#258652] text-white" aria-hidden="true">✓</span>
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#258652] text-white" aria-hidden="true">
+                <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none">
+                  <path d="m3.5 8 3 3 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
               <span>Your question personally answered by Surbhi ji</span>
             </li>
           )}
@@ -1394,12 +1398,12 @@ function CheckoutContent() {
                   </button>
                   <div id="question-categories" className={`question-categories ${questionPickerOpen ? "is-open" : ""}`} inert={!questionPickerOpen} aria-hidden={!questionPickerOpen} onKeyDown={(event) => { if (event.key === "Escape") { setQuestionPickerOpen(false); document.getElementById("challenge")?.focus(); } }}><div className="question-categories-inner"><div className="overflow-hidden rounded-b-xl border border-t-0 border-[#e5cfaa] bg-[#fffaf3]">
                     {Object.entries(QUESTION_DATA).map(([key, group]) => <div key={key} className="border-b border-[#eadcc7] last:border-b-0">
-                      <button type="button" aria-expanded={openQuestionCategory === key} aria-controls={`question-group-${key}`} onClick={() => setOpenQuestionCategory((current) => current === key ? null : key)} className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm font-semibold text-[#801b23]">
+                      <button type="button" aria-expanded={openQuestionCategory === key} aria-controls={`question-group-${key}`} onClick={() => setOpenQuestionCategory((current) => current === key ? null : key)} className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-3 text-left text-[15px] font-semibold text-[#801b23]">
                         <span>{form.language === "hindi" ? group.label.hindi : group.label.english}</span><span aria-hidden="true" className="text-xl">{openQuestionCategory === key ? "−" : "+"}</span>
                       </button>
-                      <div id={`question-group-${key}`} className={`question-categories ${openQuestionCategory === key ? "is-open" : ""}`} inert={openQuestionCategory !== key} aria-hidden={openQuestionCategory !== key}><div className="question-categories-inner"><div className="space-y-1 px-2 pb-2">{group.questions.map((question, index) => {
+                      <div id={`question-group-${key}`} className={`question-categories ${openQuestionCategory === key ? "is-open" : ""}`} inert={openQuestionCategory !== key} aria-hidden={openQuestionCategory !== key}><div className="question-categories-inner"><div className="divide-y divide-[#8B1E1E]/10 px-2 pb-2">{group.questions.map((question, index) => {
                         const text = form.language === "hindi" ? question.hi : question.en;
-                        return <button key={`${key}-${index}`} type="button" onClick={() => { handleSelectValueChange("challenge", text); setQuestionPickerOpen(false); }} className={`block min-h-12 w-full rounded-lg px-3 py-2 text-left text-sm leading-5 hover:bg-[#f5e7d5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8B1E1E] ${form.challenge === text ? "bg-[#f5e7d5] font-semibold text-[#801b23]" : "text-[#432b1d]"}`}>{text}</button>;
+                        return <button key={`${key}-${index}`} type="button" onClick={() => { handleSelectValueChange("challenge", text); setQuestionPickerOpen(false); }} className={`flex min-h-12 w-full items-start gap-2 rounded-lg px-3 py-2 text-left text-sm leading-5 hover:bg-[#f5e7d5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8B1E1E] ${form.challenge === text ? "bg-[#f5e7d5] font-semibold text-[#801b23]" : "text-[#432b1d]"}`}><span aria-hidden="true" className="shrink-0 text-[#b17b41]">–</span><span>{text}</span></button>;
                       })}</div></div></div>
                     </div>)}
                   </div></div></div>
