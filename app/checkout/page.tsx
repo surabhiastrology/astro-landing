@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { captureOrderAttribution } from "@/lib/order-attribution-client";
 import Link from "next/link";
 import Image from "next/image";
-import { LoaderCircle, Zap } from "lucide-react";
+import { FileText, LoaderCircle, LockKeyhole, Zap } from "lucide-react";
 import {
   DEFAULT_CHECKOUT_PLAN,
   getCheckoutAmount,
@@ -1204,18 +1204,24 @@ function CheckoutContent() {
         </div>
       </div>
     )}
-    <div className="mx-auto grid max-w-[1320px] items-start gap-0 px-0 py-3 lg:grid-cols-[minmax(360px,0.86fr)_minmax(0,1.55fr)] lg:gap-5 lg:px-4 [&>div+div]:border-t [&>div+div]:border-[#E8D8B8] [&>div+div]:pt-6 [&>div+div]:mt-6 lg:[&>div+div]:mt-0 lg:[&>div+div]:border-t-0 lg:[&>div+div]:pt-0">
+    <div className="mx-auto grid max-w-[1320px] items-start gap-0 px-0 py-3 lg:grid-cols-[minmax(360px,0.86fr)_minmax(0,1.55fr)] lg:gap-5 lg:px-4 [&>div+div]:border-t [&>div+div]:border-[#E8D8B8] [&>div+div]:pt-4 [&>div+div]:mt-1 lg:[&>div+div]:mt-0 lg:[&>div+div]:border-t-0 lg:[&>div+div]:pt-0">
       
       {/* ================= LEFT: PRODUCT SUMMARY ================= */}
       <div className="lg:sticky lg:top-8">
       <div className="rounded-none border-0 bg-white p-5 shadow-none sm:rounded-3xl sm:border sm:border-[#E8D8B8]/50 sm:shadow-[0_15px_40px_rgba(61,22,0,0.06)] lg:p-6 xl:p-7">
-        <div className={`relative mb-5 flex ${checkoutPresentation.imageContainerClassName} w-full items-center justify-center overflow-hidden rounded-2xl bg-[#FCF7EE] sm:mb-6`}>
+        <div className={`relative mb-4 flex ${checkoutPresentation.imageContainerClassName} w-full items-center justify-center overflow-hidden rounded-2xl bg-[#FCF7EE]`}>
           <Image src={checkoutPresentation.image} alt={checkoutPresentation.imageAlt} className={checkoutPresentation.imageClassName} fill preload sizes="(max-width: 1023px) 100vw, 40vw" />
         </div>
-        <div className="mb-3 inline-block rounded-md bg-[#8B1E1E]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B1E1E]">Order Summary</div>
-        <h2 className="mb-2 font-serif text-2xl font-bold text-[#2A1400] lg:text-[30px]">{isPremiumKundaliReport ? "Premium Surabhi Kundali" : serviceName}</h2>
-        <h3 className="mb-4 text-base font-bold uppercase tracking-wide text-[#C8A84B]">Plan: {isPremiumKundaliReport ? "10 Year Report + 1 Free WhatsApp Question" : cleanPlanName}</h3>
-        <ul className="mt-5 space-y-3 text-sm text-[#2A1400]">
+        {isPremiumKundaliReport ? <>
+          <div className="mb-2 inline-block rounded-md bg-[#F4EAE1] px-3 py-1 text-sm font-semibold text-[#2A1400]">Order Summary</div>
+          <h2 className="mb-1 font-serif text-[28px] font-bold leading-tight text-[#78151d] lg:text-[34px]">Premium Surabhi Kundali</h2>
+          <p className="flex items-start gap-2 text-sm font-semibold leading-5 text-[#A66D1D] sm:text-base"><FileText aria-hidden="true" className="h-4 w-4 shrink-0 text-[#A66D1D]" /><span>10 Year Report + 1 Free WhatsApp Question</span></p>
+        </> : <>
+          <div className="mb-3 inline-block rounded-md bg-[#8B1E1E]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B1E1E]">Order Summary</div>
+          <h2 className="mb-2 font-serif text-2xl font-bold text-[#2A1400] lg:text-[30px]">{serviceName}</h2>
+          <h3 className="mb-4 text-base font-bold uppercase tracking-wide text-[#C8A84B]">Plan: {cleanPlanName}</h3>
+        </>}
+        <ul className="mt-4 space-y-2 text-sm text-[#2A1400]">
           {checkoutPresentation.benefits.map((benefit) => (
             <li key={benefit} className="flex items-center gap-2.5 font-medium">
               <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#258652] text-white">
@@ -1237,13 +1243,13 @@ function CheckoutContent() {
             </li>
           )}
         </ul>
-        <div className="my-5 h-px bg-[#E8D8B8]" />
+        <div className="my-4 h-px bg-[#E8D8B8]" />
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="font-sans text-[34px] font-bold leading-none text-[#8B1E1E]">₹{finalAmount.toLocaleString("en-IN")}</span>
           {basePrice === 999 && !selectedUrgentDelivery && !selectedNewYearPrediction && (
             <>
-              <del className="text-lg font-medium text-[#9CA3AF]">₹2,999</del>
-              <span className="rounded-full bg-[#F4EAD6] px-3 py-1 text-xs font-semibold text-[#8B1E1E]">Limited Offer</span>
+              <del className={`text-lg font-medium text-[#9CA3AF] ${isPremiumKundaliReport ? "border-l border-[#d9b778] pl-3" : ""}`}>₹2,999</del>
+              <span className={`rounded-full px-3 py-1 text-xs font-semibold ${isPremiumKundaliReport ? "border border-[#d9aa55] bg-[#8B1E1E] text-white" : "bg-[#F4EAD6] text-[#8B1E1E]"}`}>Limited Offer</span>
             </>
           )}
         </div>
@@ -1254,7 +1260,7 @@ function CheckoutContent() {
             {selectedNewYearPrediction && <div className="flex justify-between gap-3"><span>2027 New Year Prediction</span><span className="tabular-nums">+₹{NEW_YEAR_PREDICTION_FEE_INR}</span></div>}
           </div>
         )}
-        <div className="mt-5 flex items-center gap-3 rounded-xl bg-[#FCF7EE] px-4 py-3">
+        <div className="mt-4 flex items-center gap-3 rounded-xl bg-[#FCF7EE] px-4 py-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white">
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor">
               <path d="M20.52 3.48A11.79 11.79 0 0 0 12.13 0C5.58 0 .25 5.33.25 11.88c0 2.1.55 4.16 1.59 5.98L.15 24l6.29-1.65a11.9 11.9 0 0 0 5.69 1.45h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.15-3.5-8.44ZM12.14 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.88 9.88 0 1 1 8.38 4.62Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.51-1.78-1.68-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.1 4.49.71.3 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z" />
@@ -1262,7 +1268,7 @@ function CheckoutContent() {
           </span>
           <div>
             <p className="text-sm font-semibold text-[#2A1400]">{selectedUrgentDelivery ? "Priority report delivery on WhatsApp" : checkoutPresentation.deliveryTitle}</p>
-            <p className="mt-0.5 text-xs leading-4 text-[#6B7280]">{selectedUrgentDelivery ? "Within 24 hours of confirmed payment." : isPremiumKundaliReport ? "Your report will be sent to your WhatsApp number once it is ready." : checkoutPresentation.deliveryDetail}</p>
+            <p className="mt-0.5 text-xs leading-4 text-[#6B7280]">{selectedUrgentDelivery ? "Within 24 hours of confirmed payment." : isPremiumKundaliReport ? "Delivered within 48–72 hours of confirmed payment." : checkoutPresentation.deliveryDetail}</p>
           </div>
         </div>
       </div>
@@ -1273,10 +1279,10 @@ function CheckoutContent() {
       </div>
 
       {/* ================= RIGHT: CHECKOUT FORM ================= */}
-      <div className="rounded-none border-0 bg-white px-5 pb-5 shadow-none sm:rounded-3xl sm:border sm:border-[#E8D8B8]/50 sm:shadow-[0_15px_40px_rgba(61,22,0,0.06)] lg:px-7 lg:pb-7 xl:px-8 xl:pb-8" style={{ paddingTop: "clamp(48px, 3.5vw, 64px)" }}>
+      <div className="rounded-none border-0 bg-white px-5 pb-5 pt-4 shadow-none sm:rounded-3xl sm:border sm:border-[#E8D8B8]/50 sm:shadow-[0_15px_40px_rgba(61,22,0,0.06)] lg:px-7 lg:pb-7 lg:pt-12 xl:px-8 xl:pb-8">
         <div className="mb-5 pb-4">
-          <h3 className="font-serif text-2xl font-semibold leading-tight text-[#2A1400] sm:text-[30px]">
-            {isMatchmaking ? "Matchmaking Calculator" : <>Complete <span className="font-normal not-italic text-[#8B1E1E]">Your Details</span></>}
+          <h3 className="font-serif text-[28px] font-bold leading-tight text-[#2A1400] lg:text-[34px]">
+            {isMatchmaking ? "Matchmaking Calculator" : <>Complete <span className="font-bold not-italic text-[#8B1E1E]">Your Details</span></>}
           </h3>
           <p className="mt-1.5 text-sm leading-6 text-[#6B7280]">{checkoutPresentation.intro}</p>
         </div>
@@ -1757,6 +1763,7 @@ function CheckoutContent() {
             </>
           ) : (
             <>
+              <LockKeyhole aria-hidden="true" className="h-5 w-5 shrink-0" />
               <span>Pay securely</span>
               <span className="tabular-nums">₹{finalAmount.toLocaleString("en-IN")}</span>
               <span aria-hidden="true" className="ml-0.5 inline-flex shrink-0 items-center pl-1.5">

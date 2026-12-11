@@ -74,10 +74,10 @@ body::before {
 .new-year-addon {
   border-color: transparent;
   background: linear-gradient(#2A0F1E, #2A0F1E) padding-box,
-    conic-gradient(from var(--addon-trail-angle), #c99543 0deg, #c99543 270deg, #ffdc8c 300deg, #fff1c2 325deg, #e6ad4f 350deg, #c99543 360deg) border-box;
-  animation: addon-border-trail 5s linear infinite;
+    conic-gradient(from var(--addon-trail-angle), #b77a26 0deg, #b77a26 265deg, #e6b34e 290deg, #fff3be 315deg, #ffd76c 330deg, #b77a26 355deg, #b77a26 360deg) border-box;
+  animation: addon-border-trail 4s linear infinite;
 }
-.new-year-addon.is-selected { background: linear-gradient(#2A0F1E, #2A0F1E) padding-box, conic-gradient(from var(--addon-trail-angle), #e1ad53 0deg, #e1ad53 270deg, #fff0b9 325deg, #f0c76f 350deg, #e1ad53 360deg) border-box; }
+.new-year-addon.is-selected { background: linear-gradient(#2A0F1E, #2A0F1E) padding-box, conic-gradient(from var(--addon-trail-angle), #b77a26 0deg, #b77a26 265deg, #e6b34e 290deg, #fff3be 315deg, #ffd76c 330deg, #b77a26 355deg, #b77a26 360deg) border-box; }
 @keyframes addon-card-shimmer { 0%, 20% { transform: translateX(-150%) skewX(-18deg); } 65%, 100% { transform: translateX(250%) skewX(-18deg); } }
 .new-year-addon::after { content: ""; position: absolute; inset: 0; z-index: 2; width: 40%; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent); animation: addon-card-shimmer 7s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .new-year-addon, .new-year-addon::after { animation: none; } .new-year-addon::after { display: none; } }
