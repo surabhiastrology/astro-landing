@@ -11,7 +11,6 @@ import { getPaymentWhatsAppTemplate } from "@/lib/payment-whatsapp-template";
 import { getWhatsAppSenderCredentials } from "@/lib/whatsappEnvironment";
 import { markRecoveredOrder } from "@/lib/checkout-recovery";
 import { attributionFromRazorpayNotes } from "@/lib/order-attribution";
-import { enqueueMetaPurchase } from "@/lib/meta-purchase-queue";
 
 // ==========================================
 // 1. INITIALIZE SERVICES
@@ -205,12 +204,6 @@ export async function POST(req: Request) {
 
     // B. SAVE TO MONGODB
     await connectDB();
-    try {
-      await enqueueMetaPurchase({ orderId: razorpay_order_id, amountPaise: Number(gatewayPayment.amount), eventTime: Number(gatewayPayment.created_at), email: savedForm?.email, phone: savedForm?.phone });
-    } catch {
-      // Payment confirmation must remain available if optional tracking fails.
-      console.error("Could not queue Meta purchase from checkout confirmation");
-    }
     
     const existingOrder = await Order.findOne({ orderId: razorpay_order_id });
     if (existingOrder && existingOrder.status === "Paid") {
