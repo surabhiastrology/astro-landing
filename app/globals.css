@@ -376,6 +376,14 @@ body::before {
   box-shadow: 0 0 0 3px rgba(139, 30, 30, 0.1), 0 7px 20px rgba(61, 22, 0, 0.08);
 }
 
+.question-categories {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms ease;
+}
+.question-categories.is-open { grid-template-rows: 1fr; }
+.question-categories-inner { min-height: 0; overflow: hidden; }
+
 .checkout-question-badge {
   position: relative;
   isolation: isolate;
@@ -398,6 +406,7 @@ body::before {
 
 @media (prefers-reduced-motion: reduce) {
   .checkout-pay-button::after { animation: none; }
+  .question-categories { transition: none; }
   .checkout-featured-question,
   .checkout-question-badge::after { animation: none; }
 }
