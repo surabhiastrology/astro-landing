@@ -295,10 +295,10 @@ export default function NewLandingPage() {
           strokeWidth={1.8}
         />
         <span className="announcement-text-shimmer whitespace-nowrap lg:hidden">
-          2027 Prediction add-on · ₹299 ✨
+          Your personalised Kundali awaits ✨
         </span>
         <span className="announcement-text-shimmer hidden whitespace-nowrap lg:inline">
-          Discover your 2027 New Year Prediction · Optional Kundali add-on ₹299 ✨
+          Discover clarity for your journey with your personalised Kundali report ✨
         </span>
       </div>
       {/* ════════════════════════════════
