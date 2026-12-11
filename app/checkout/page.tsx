@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { captureOrderAttribution } from "@/lib/order-attribution-client";
 import Link from "next/link";
 import Image from "next/image";
-import { LoaderCircle } from "lucide-react";
+import { LoaderCircle, Zap } from "lucide-react";
 import {
   DEFAULT_CHECKOUT_PLAN,
   getCheckoutAmount,
@@ -1651,34 +1651,13 @@ function CheckoutContent() {
             </div>
           )}
 
-          <div className="mt-7">
-            <div className="flex items-start gap-2.5">
-              <input type="checkbox" id="terms" required checked={agreedToTerms} aria-invalid={Boolean(fieldErrors.terms)} aria-describedby={fieldErrors.terms ? "terms-error" : undefined} onChange={(e) => { setAgreedToTerms(e.target.checked); if (e.target.checked) clearFieldError("terms"); }} onFocus={trackFormStart} className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[#8B1E1E]" />
-              <label htmlFor="terms" className="text-sm leading-6 text-[#4B5563]">I verify the details are accurate. I agree to <Link href="/terms-and-conditions" className="font-semibold text-[#8B1E1E]">Terms</Link>.</label>
-            </div>
-            <FieldError field="terms" message={fieldErrors.terms} />
-          </div>
-
-          {recoveryOptInAvailable && (
-            <label className="mt-1 flex min-h-11 cursor-pointer items-start gap-2.5 text-sm leading-6 text-[#4B5563]">
-              <input
-                type="checkbox"
-                name="recoveryOptIn"
-                checked={recoveryOptIn}
-                onChange={(event) => setRecoveryOptIn(event.target.checked)}
-                className="mt-0.5 h-[18px] w-[18px] shrink-0 cursor-pointer accent-[#8B1E1E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B1E1E]"
-              />
-              <span>Send me order and cart updates on WhatsApp by Surabhi Astrology.</span>
-            </label>
-          )}
-
           {urgentDeliveryAvailable && (
-            <label className={`new-year-addon relative mt-6 block cursor-pointer overflow-hidden rounded-2xl border-2 px-4 py-5 shadow-[0_5px_16px_rgba(111,69,26,0.12)] focus-within:ring-2 focus-within:ring-[#8B1E1E] sm:px-6 ${selectedNewYearPrediction ? "is-selected" : ""}`}>
-              <Image src="/checkout/zodiac-wheel.webp" alt="" aria-hidden="true" width={420} height={420} sizes="176px" className="pointer-events-none absolute -right-10 -top-8 h-44 w-44 object-contain opacity-30 mix-blend-multiply sm:-right-4 sm:h-48 sm:w-48" />
-              <span className="relative mb-3 inline-flex rounded-full bg-[#8B1E1E] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">✨ &nbsp;Special for 2027&nbsp; ✨</span>
-              <span className="relative flex items-start gap-3 sm:gap-4"><input type="checkbox" name="newYearPrediction" checked={newYearPrediction} onChange={(event) => setNewYearPrediction(event.target.checked)} className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-[#8B1E1E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B1E1E]" />
-                <span className="min-w-0 flex-1"><span className="flex flex-wrap items-center gap-x-3 gap-y-1"><strong className="font-sans text-xl font-bold leading-tight text-[#7b111b] sm:text-[22px]">Your 2027 New Year Prediction</strong><span className="rounded-full border border-[#d5a64c] bg-[#fbe8bd] px-3 py-0.5 text-sm font-bold text-[#7b111b]">+ ₹299</span></span><span className="mt-2 block text-sm leading-6 text-[#5c3a21]">Discover insights for your career, relationships, finances and the year ahead.</span></span>
-              </span>
+            <label className={`new-year-addon relative mt-6 block cursor-pointer overflow-hidden rounded-2xl border-2 px-4 py-5 shadow-[0_8px_22px_rgba(72,19,46,0.18)] focus-within:ring-2 focus-within:ring-[#bd8636] focus-within:ring-offset-2 sm:px-6 ${selectedNewYearPrediction ? "is-selected" : ""}`}>
+              <svg aria-hidden="true" width="0" height="0" className="absolute"><filter id="checkout-zodiac-gold" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.93  0 0 0 0 0.71  0 0 0 0 0.32  -0.3333 -0.3333 -0.3333 0 1" result="gold" /><feComposite in="gold" in2="SourceGraphic" operator="in" /></filter></svg>
+              <Image src="/checkout/zodiac-wheel.webp" alt="" aria-hidden="true" width={420} height={420} sizes="176px" style={{ filter: "url(#checkout-zodiac-gold)" }} className="pointer-events-none absolute -right-10 -top-8 h-44 w-44 object-contain opacity-40 sm:-right-4 sm:h-48 sm:w-48" />
+              <span className="relative mb-3 inline-flex rounded-full border border-[#edc36c]/50 bg-[#6a274a] px-3 py-1 text-[11px] font-bold tracking-wide text-[#ffdf9b]">✨ Make your Report even better</span>
+              <span className="relative block"><span className="flex flex-wrap items-center gap-x-3 gap-y-2"><strong className="font-sans text-xl font-bold leading-tight text-[#fff5ed] sm:text-[22px]">Your 2027 New Year Prediction</strong><span className="rounded-full border border-[#e9be69] bg-[#e9be69] px-3 py-0.5 text-sm font-bold text-[#3a1329]">+ ₹299</span></span><span className="mt-2 block text-sm leading-6 text-[#f4d9df]">Discover insights for your career, relationships, finances and the year ahead.</span></span>
+              <span className="relative mt-4 flex items-center gap-3 rounded-xl border border-[#e9be69]/55 bg-[#6a274a]/75 px-3 py-3 text-sm font-bold text-[#fff7e7] sm:text-base"><input type="checkbox" name="newYearPrediction" checked={newYearPrediction} onChange={(event) => setNewYearPrediction(event.target.checked)} className="h-5 w-5 shrink-0 cursor-pointer accent-[#e9be69] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffdf9b]" /><span>Yes, Add My 2027 Prediction</span></span>
             </label>
           )}
           {urgentDeliveryAvailable && (
@@ -1700,12 +1679,36 @@ function CheckoutContent() {
                   className="h-5 w-5 shrink-0 cursor-pointer accent-[#8B1E1E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B1E1E]"
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold leading-5 text-[#2A1400]">Add urgent delivery <span className="whitespace-nowrap tabular-nums text-[#8B1E1E]">+₹{URGENT_DELIVERY_FEE_INR}</span></span>
+                  <span className="block text-sm font-semibold leading-5 text-[#2A1400]"><Zap aria-hidden="true" className="mr-1 inline-block h-4 w-4 align-text-bottom text-[#8B1E1E]" />Add urgent delivery <span className="whitespace-nowrap tabular-nums text-[#8B1E1E]">+₹{URGENT_DELIVERY_FEE_INR}</span></span>
                   <span id="urgent-delivery-help" className="mt-0.5 block text-[13px] leading-5 text-[#6B4423]">Get your report on WhatsApp within 24 hours of confirmed payment.</span>
                 </span>
               </label>
             </div>
           )}
+
+          <div className="space-y-1">
+          <div>
+            <div className="flex items-start gap-2.5">
+              <input type="checkbox" id="terms" required checked={agreedToTerms} aria-invalid={Boolean(fieldErrors.terms)} aria-describedby={fieldErrors.terms ? "terms-error" : undefined} onChange={(e) => { setAgreedToTerms(e.target.checked); if (e.target.checked) clearFieldError("terms"); }} onFocus={trackFormStart} className="mt-0.5 h-[18px] w-[18px] shrink-0 accent-[#8B1E1E]" />
+              <label htmlFor="terms" className="text-sm leading-6 text-[#4B5563]">I verify the details are accurate. I agree to <Link href="/terms-and-conditions" className="font-semibold text-[#8B1E1E]">Terms</Link>.</label>
+            </div>
+            <FieldError field="terms" message={fieldErrors.terms} />
+          </div>
+
+          {recoveryOptInAvailable && (
+            <label className="flex cursor-pointer items-start gap-2.5 text-sm leading-6 text-[#4B5563]">
+              <input
+                type="checkbox"
+                name="recoveryOptIn"
+                checked={recoveryOptIn}
+                onChange={(event) => setRecoveryOptIn(event.target.checked)}
+                className="mt-0.5 h-[18px] w-[18px] shrink-0 cursor-pointer accent-[#8B1E1E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B1E1E]"
+              />
+              <span>Send me order and cart updates on WhatsApp by Surabhi Astrology.</span>
+            </label>
+          )}
+
+          </div>
 
           <div className="mt-5 grid grid-cols-1 gap-2 rounded-xl bg-[#F8F2E8] px-3 py-3 sm:grid-cols-3 sm:gap-0 sm:px-4" aria-label="Checkout assurances">
             <div className="flex items-center gap-2.5 px-1 py-1.5 sm:border-r sm:border-[#D9C8AA] sm:px-3 sm:first:pl-0">
