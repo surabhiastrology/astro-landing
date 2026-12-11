@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import { connectDB } from "@/lib/mongodb";
 import { CheckoutRecovery, isRecoveryProductionEnabled, isWhatsAppOptedOut, recoveryEnvironment } from "@/lib/checkout-recovery";
 import { getWhatsAppSenderCredentials } from "@/lib/whatsappEnvironment";
+import { isRecoveryExpired, recoveryWindowCutoff } from "@/lib/checkout-recovery-window";
 
 const Order = () => mongoose.connection.collection("orders");
 
@@ -37,10 +38,16 @@ export async function POST(req: Request) {
     key_secret: process.env.RAZORPAY_KEY_SECRET as string,
   });
   await connectDB();
+  const now = new Date();
+  const cutoff = recoveryWindowCutoff(now);
+  const expired = await CheckoutRecovery.updateMany(
+    { environment, status: "pending", $or: [{ consentedAt: { $lte: cutoff } }, { consentedAt: { $exists: false } }, { consentedAt: null }] },
+    { $set: { status: "expired", errorCode: "reminder_window_expired" }, $unset: { returnToken: "" } },
+  );
   const due = await CheckoutRecovery.find({
-    environment, status: "pending", dueAt: { $lte: new Date() },
+    environment, status: "pending", dueAt: { $lte: now }, consentedAt: { $gt: cutoff },
   }).sort({ dueAt: 1 }).limit(20).lean();
-  const result = { checked: 0, sent: 0, skipped: 0, failed: 0 };
+  const result = { checked: 0, sent: 0, skipped: 0, failed: 0, expired: expired.modifiedCount };
 
   for (const candidate of due) {
     const claimed = await CheckoutRecovery.findOneAndUpdate(
@@ -85,6 +92,11 @@ export async function POST(req: Request) {
       if (await isWhatsAppOptedOut(claimed.phone)) {
         await CheckoutRecovery.updateOne({ _id: claimed._id }, { $set: { status: "opted_out" } });
         result.skipped++;
+        continue;
+      }
+      if (isRecoveryExpired(claimed.consentedAt, new Date())) {
+        await CheckoutRecovery.updateOne({ _id: claimed._id }, { $set: { status: "expired", errorCode: "reminder_window_expired" }, $unset: { returnToken: "" } });
+        result.expired++;
         continue;
       }
       const response = await fetch(`https://graph.facebook.com/v25.0/${phoneNumberId}/messages`, {
