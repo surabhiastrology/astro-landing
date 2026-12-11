@@ -21,7 +21,6 @@ import { MobileTimePicker } from "@mui/x-date-pickers/MobileTimePicker";
 import Select from "@mui/material/Select";
 import InputAdornment from "@mui/material/InputAdornment";
 import MenuItem from "@mui/material/MenuItem";
-import ListSubheader from "@mui/material/ListSubheader";
 import { APPROXIMATE_BIRTH_TIME_RANGES, isApproximateBirthTimeRange } from "@/lib/birth-time";
 import { trackMetaCheckoutEvent } from "@/lib/meta-checkout-events";
 
@@ -944,6 +943,8 @@ function CheckoutContent() {
 
   const [countryCode, setCountryCode] = useState("+91");
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [questionPickerOpen, setQuestionPickerOpen] = useState(false);
+  const [openQuestionCategory, setOpenQuestionCategory] = useState<string | null>(null);
   const [recoveryOptIn, setRecoveryOptIn] = useState(false);
   const recoveryOptInAvailable = process.env.NODE_ENV === "development" ||
     process.env.NEXT_PUBLIC_CHECKOUT_RECOVERY_PREVIEW === "true" ||
@@ -1217,7 +1218,7 @@ function CheckoutContent() {
         <ul className="mt-5 space-y-3 text-sm text-[#2A1400]">
           {checkoutPresentation.benefits.map((benefit) => (
             <li key={benefit} className="flex items-center gap-2.5 font-medium">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#C8A84B] text-white">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#258652] text-white">
                 <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3 w-3" fill="none">
                   <path d="m3.5 8 3 3 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -1227,7 +1228,7 @@ function CheckoutContent() {
           ))}
           {isPremiumKundaliReport && (
             <li className="flex items-center gap-2.5 font-medium">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#C8A84B] text-white" aria-hidden="true">✓</span>
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#258652] text-white" aria-hidden="true">✓</span>
               <span>Your question personally answered by Surbhi ji</span>
             </li>
           )}
@@ -1388,30 +1389,20 @@ function CheckoutContent() {
                   <span className="checkout-question-badge shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none"><span className="relative z-[1]">1 question included</span></span>
                 </label>
                 <div className="checkout-featured-question">
-                  <StyledSelectField
-                    id="challenge"
-                    labelId="challenge-label"
-                    name="challenge"
-                    value={form.challenge}
-                    leadingIcon="message"
-                    placeholder="Choose your question"
-                    ariaLabel="Your primary question"
-                    required
-                    error={Boolean(fieldErrors.challenge)}
-                    errorId={fieldErrors.challenge ? "challenge-error" : undefined}
-                    onChange={(value) => handleSelectValueChange("challenge", value)}
-                    onFocus={trackFormStart}
-                  >
-                    {Object.entries(QUESTION_DATA).flatMap(([key, group]) => [
-                      <ListSubheader key={`group-${key}`} sx={{ color: "#8B1E1E", fontWeight: 700, lineHeight: "40px" }}>
-                        {form.language === "hindi" ? group.label.hindi : group.label.english}
-                      </ListSubheader>,
-                      ...group.questions.map((question, index) => {
+                  <button id="challenge" type="button" aria-labelledby="challenge-label challenge-value" aria-expanded={questionPickerOpen} aria-controls="question-categories" aria-describedby={fieldErrors.challenge ? "challenge-error" : undefined} onFocus={trackFormStart} onClick={() => setQuestionPickerOpen((open) => !open)} className={`${inputClass} flex w-full items-center justify-between gap-3 text-left ${questionPickerOpen ? "!rounded-b-none" : ""}`}>
+                    <span id="challenge-value">{form.challenge || "Choose your question"}</span><span aria-hidden="true">{questionPickerOpen ? "−" : "+"}</span>
+                  </button>
+                  <div id="question-categories" className={`question-categories ${questionPickerOpen ? "is-open" : ""}`} inert={!questionPickerOpen} aria-hidden={!questionPickerOpen} onKeyDown={(event) => { if (event.key === "Escape") { setQuestionPickerOpen(false); document.getElementById("challenge")?.focus(); } }}><div className="question-categories-inner"><div className="overflow-hidden rounded-b-xl border border-t-0 border-[#e5cfaa] bg-[#fffaf3]">
+                    {Object.entries(QUESTION_DATA).map(([key, group]) => <div key={key} className="border-b border-[#eadcc7] last:border-b-0">
+                      <button type="button" aria-expanded={openQuestionCategory === key} aria-controls={`question-group-${key}`} onClick={() => setOpenQuestionCategory((current) => current === key ? null : key)} className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm font-semibold text-[#801b23]">
+                        <span>{form.language === "hindi" ? group.label.hindi : group.label.english}</span><span aria-hidden="true" className="text-xl">{openQuestionCategory === key ? "−" : "+"}</span>
+                      </button>
+                      <div id={`question-group-${key}`} className={`question-categories ${openQuestionCategory === key ? "is-open" : ""}`} inert={openQuestionCategory !== key} aria-hidden={openQuestionCategory !== key}><div className="question-categories-inner"><div className="space-y-1 px-2 pb-2">{group.questions.map((question, index) => {
                         const text = form.language === "hindi" ? question.hi : question.en;
-                        return <MenuItem key={`${key}-${index}`} value={text} sx={{ minHeight: 48, whiteSpace: "normal", py: 1.25 }}>{text}</MenuItem>;
-                      }),
-                    ])}
-                  </StyledSelectField>
+                        return <button key={`${key}-${index}`} type="button" onClick={() => { handleSelectValueChange("challenge", text); setQuestionPickerOpen(false); }} className={`block min-h-12 w-full rounded-lg px-3 py-2 text-left text-sm leading-5 hover:bg-[#f5e7d5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8B1E1E] ${form.challenge === text ? "bg-[#f5e7d5] font-semibold text-[#801b23]" : "text-[#432b1d]"}`}>{text}</button>;
+                      })}</div></div></div>
+                    </div>)}
+                  </div></div></div>
                 </div>
                 <FieldError field="challenge" message={fieldErrors.challenge} />
               </div>
@@ -1793,7 +1784,7 @@ export default function CheckoutPage() {
       <header className="sticky top-0 z-50 border-b border-[#E8D8B8] bg-white px-4 py-1">
         <div className="mx-auto flex max-w-[1320px] items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <img src="/surbhi-astrology-logo.png" alt="Surbhi Astrology — Celebrity Astrologer Surbhi Gupta" className="h-12 w-auto object-contain md:h-16" />
+            <img src="/surbhi-astrology-logo.png" alt="Surbhi Astrology — Celebrity Astrologer Surbhi Gupta" className="h-[clamp(3.5rem,16vw,4rem)] w-auto object-contain max-[359px]:h-[3.1rem] sm:h-[5.25rem]" />
           </Link>
           <a href="https://wa.me/919828551330" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" className="flex min-h-10 items-center gap-2.5 rounded-xl border border-[#E8D8B8] bg-white px-2.5 py-1.5 text-[#168A55] shadow-[0_2px_8px_rgba(61,22,0,0.04)] transition-colors hover:bg-[#F5FBF7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#168A55] focus-visible:ring-offset-2 sm:px-3.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E6F5EE]">
