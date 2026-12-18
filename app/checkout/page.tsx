@@ -950,7 +950,7 @@ function CheckoutContent() {
     process.env.NEXT_PUBLIC_CHECKOUT_RECOVERY_PREVIEW === "true" ||
     process.env.NEXT_PUBLIC_CHECKOUT_RECOVERY_PRODUCTION === "true";
   const [urgentDelivery, setUrgentDelivery] = useState(false);
-  const [newYearPrediction, setNewYearPrediction] = useState(false);
+  const [newYearPrediction, setNewYearPrediction] = useState(true);
   const [loading, setLoading] = useState(false);
   const [confirmingPayment, setConfirmingPayment] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
