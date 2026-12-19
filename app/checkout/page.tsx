@@ -1253,11 +1253,11 @@ function CheckoutContent() {
             </>
           )}
         </div>
-        {(selectedUrgentDelivery || selectedNewYearPrediction) && (
-          <div className="mt-3 space-y-1.5 text-sm text-[#6B4423]">
-            <div className="flex justify-between gap-3"><span>Report</span><span className="tabular-nums">₹{basePrice.toLocaleString("en-IN")}</span></div>
+        {(selectedUrgentDelivery || urgentDeliveryAvailable) && (
+          <div className="mt-3 space-y-2 text-[15px] font-semibold text-[#6B4423]">
+            <div className="flex justify-between gap-3"><span>{isPremiumKundaliReport ? "Premium Surabhi Kundali Report + Free WhatsApp Question" : "Report"}</span><span className="shrink-0 tabular-nums">₹{basePrice.toLocaleString("en-IN")}</span></div>
             {selectedUrgentDelivery && <div className="flex justify-between gap-3"><span>24-hour delivery</span><span className="tabular-nums">+₹{URGENT_DELIVERY_FEE_INR}</span></div>}
-            {selectedNewYearPrediction && <div className="flex justify-between gap-3"><span>2027 New Year Prediction</span><span className="tabular-nums">+₹{NEW_YEAR_PREDICTION_FEE_INR}</span></div>}
+            {urgentDeliveryAvailable && <label className="flex cursor-pointer items-center justify-between gap-3"><span className="flex items-center gap-2"><input type="checkbox" checked={newYearPrediction} onChange={(event) => setNewYearPrediction(event.target.checked)} className="h-4 w-4 shrink-0 cursor-pointer accent-[#e9be69] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B1E1E]" /><span>2027 New Year Prediction: Add-on</span></span><span className="shrink-0 tabular-nums">+₹{NEW_YEAR_PREDICTION_FEE_INR}</span></label>}
           </div>
         )}
         <div className="mt-4 flex items-center gap-3 rounded-xl bg-[#FCF7EE] px-4 py-3">
