@@ -1181,10 +1181,10 @@ export default function NewLandingPage() {
           <path d="M81 69v14m-7-7h14M92 56v10m-5-5h10M1361 603v16m-8-8h16M1343 620v10m-5-5h10" />
         </svg>
         <div className="relative mx-auto grid max-w-[1280px] items-center gap-7 lg:grid-cols-[0.82fr_1fr] lg:gap-10 xl:gap-12">
-          <div className="prediction-frame relative mx-auto aspect-square w-full max-w-[500px] p-[7px]">
-            <svg aria-hidden="true" width="0" height="0" className="absolute"><defs><clipPath id="prediction-image-clip" clipPathUnits="objectBoundingBox"><path d="M .11,0 H .89 Q .95,0 .96,.045 Q 1,.055 1,.11 V .89 Q 1,.945 .96,.955 Q .95,1 .89,1 H .11 Q .05,1 .04,.955 Q 0,.945 0,.89 V .11 Q 0,.055 .04,.045 Q .05,0 .11,0 Z" /></clipPath></defs></svg>
-            <Image src="/new-year-2027-prediction.webp" alt="A woman looks hopefully toward the sunrise, with the words 2027 New Year Prediction" width={1100} height={1100} sizes="(max-width: 1023px) 90vw, 500px" className="prediction-frame-image aspect-square w-full object-cover" />
-            <svg aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" fill="none"><path d="M110 3H890Q950 3 960 45Q997 55 997 110V890Q997 945 960 955Q950 997 890 997H110Q50 997 40 955Q3 945 3 890V110Q3 55 40 45Q50 3 110 3Z" stroke="#bf801f" strokeWidth="4"/><path d="M112 10H888Q942 10 952 51Q990 61 990 112V888Q990 939 952 949Q942 990 888 990H112Q58 990 48 949Q10 939 10 888V112Q10 61 48 51Q58 10 112 10Z" stroke="#ebc77d" strokeWidth="2"/></svg>
+          <div className="mx-auto w-full max-w-[500px] rounded-2xl border-2 border-[#bf801f] bg-[#fff8ec] p-1 shadow-[0_8px_24px_rgba(90,49,13,0.12)]">
+            <div className="aspect-video overflow-hidden rounded-xl bg-[#2a0f1e]">
+              <iframe src="https://www.youtube.com/embed/dQGSXQxxJ7A" title="2027 New Year prediction video" className="h-full w-full" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+            </div>
           </div>
           <div className="text-[#35150e]">
             <span className="inline-flex items-center gap-3 rounded-full border-2 border-[#d8a14b] bg-[#850e19] px-5 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#fff6e8] sm:text-sm"><span aria-hidden="true" className="text-xl leading-none text-[#f2c76d]">✦</span> Your year ahead</span>
