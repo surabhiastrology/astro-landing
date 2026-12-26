@@ -26,7 +26,10 @@ export async function POST(req: Request) {
   const templateName = preview
     ? process.env.CHECKOUT_RECOVERY_TEST_TEMPLATE
     : process.env.CHECKOUT_RECOVERY_LIVE_TEMPLATE;
+  const messagingAccountId = process.env.CHECKOUT_RECOVERY_MESSAGING_ACCOUNT_ID?.trim();
   if ((preview && !allowedPhones.size) || !templateName || !/^[a-z0-9_]+$/.test(templateName) ||
+      (messagingAccountId && !/^\d+$/.test(messagingAccountId)) ||
+      (!preview && !messagingAccountId) ||
       (!preview && (!process.env.WHATSAPP_APP_SECRET || process.env.CHECKOUT_RECOVERY_WEBHOOK_ENABLED !== "true"))) {
     return NextResponse.json({ error: "Recovery is not fully configured" }, { status: 503 });
   }
@@ -104,6 +107,7 @@ export async function POST(req: Request) {
         headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
         body: JSON.stringify({
           messaging_product: "whatsapp",
+          ...(messagingAccountId ? { messaging_account_id: messagingAccountId } : {}),
           to: claimed.phone,
           type: "template",
           template: {
