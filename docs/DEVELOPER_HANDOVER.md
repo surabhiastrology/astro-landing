@@ -1,6 +1,6 @@
 # Developer handover: domains, payments, WhatsApp, and testing
 
-Last reviewed: 28 October 2026. This maps the code and setup tested by the team. Check the current Vercel and Meta dashboards before changing external configuration; those settings are not version-controlled. Never add credential values to this document, Git, tickets, chat, or screenshots.
+Last reviewed: 26 December 2026. This maps the code and observed setup at review time. Check the current Vercel and Meta dashboards before changing external configuration; those settings are not version-controlled. Never add credential values to this document, Git, tickets, chat, or screenshots.
 
 ## Repositories and domains
 
@@ -12,7 +12,7 @@ Last reviewed: 28 October 2026. This maps the code and setup tested by the team.
 | `matchmaking.surabhiastrology.com` | Separate matchmaking website/repository: `surabhiastrology/matchmaking-report-astro`. | Its orders include a second person's details. Verify its current Vercel domain mapping separately. |
 | `surabhiastrology.com` | Main business website. | Not this checkout deployment. |
 
-This repository is `surabhiastrology/astro-landing`. `origin/preview` is the testing branch; `origin/master` is the Production branch. At this review, both remote branches pointed to commit `00d4e28`. Future pushes to Preview do **not** automatically reach Production. Verify the Vercel deployment after each push.
+This repository is `surabhiastrology/astro-landing`. `origin/master` is the Production branch; `origin/preview` is a long-lived testing branch. They have diverged: the experimental Meta purchase queue was added and reverted on Preview, and Preview does not automatically contain the latest Production fixes. Do not merge either branch blindly. Start feature branches from the current `origin/master`, deploy and test their Vercel Preview, and release to Production only after the owner authorizes it. Verify the deployed commit and domain after each release. The separate `origin/codex/meta-purchase-tracking` branch contains experimental queue work and is not confirmed live; preserve it until the owner decides otherwise.
 
 ### Code map
 
@@ -27,6 +27,8 @@ This repository is `surabhiastrology/astro-landing`. `origin/preview` is the tes
 | Test/live WhatsApp selection and payment template names | `lib/whatsappEnvironment.ts`, `lib/payment-whatsapp-template.ts` |
 | Shared orders dashboard | `app/admin/orders/page.tsx`, `app/api/admin/orders/route.ts` |
 | Meta browser events and Preview guard | `app/layout.tsx`, `lib/meta-checkout-events.ts` |
+| WhatsApp cart recovery, delay and expiry | `lib/checkout-recovery.ts`, `lib/checkout-recovery-delay.ts`, `lib/checkout-recovery-window.ts`, `app/api/checkout-recovery/` |
+| Categorized question picker | `app/checkout/page.tsx` (preserves the existing selected question value) |
 | Preview no-index rules | `app/layout.tsx`, `next.config.ts` |
 
 ## Environment variables
@@ -50,6 +52,8 @@ Set values in **Vercel → Project → Settings → Environment Variables** for 
 | `NEXT_PUBLIC_CHECKOUT_RECOVERY_PREVIEW`, `CHECKOUT_RECOVERY_TEST_TEMPLATE`, `CHECKOUT_RECOVERY_TEST_PHONES` | Preview checkout-recovery checkbox, approved test-WABA template, and recipient allowlist. |
 | `CHECKOUT_RECOVERY_PRODUCTION_ENABLED`, `NEXT_PUBLIC_CHECKOUT_RECOVERY_PRODUCTION`, `CHECKOUT_RECOVERY_WEBHOOK_ENABLED`, `CHECKOUT_RECOVERY_LIVE_TEMPLATE` | Off-by-default server/UI/webhook switches and approved live-WABA template for Production checkout recovery. Enable signed webhook verification before live sends; see `docs/checkout-recovery-preview.md`. |
 | `CHECKOUT_RECOVERY_RUN_SECRET` | Separate secret in each environment for the checkout-recovery run and metrics endpoints. Not the existing `CRON_SECRET`. |
+| `CHECKOUT_RECOVERY_DELAY_MINUTES` | Production delay for newly created recovery records; integer 1–1439, default 10. Preview uses two minutes. Redeploy after changing. Existing records keep their `dueAt`. |
+| `CHECKOUT_RECOVERY_MESSAGING_ACCOUNT_ID` | Production messaging account containing the approved recovery template. Required by the Production runner; it is included in the Meta message request. |
 | `MONGODB_URI` | Order/chat database. Per current operational setup, test and live orders appear in a shared database/admin dashboard; confirm actual configured targets in Vercel before changing them. |
 | `REDIS_URL` | WhatsApp conversation state/deduplication. Preview keys are prefixed in code even if the service is shared. |
 | `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_TO_FALLBACK` | Customer/admin email and general notification settings. Preview tests can still send real email. |
@@ -76,11 +80,11 @@ Preview conversation state uses `wa_preview:` Redis prefixes and a separate `wha
 
 **Templates belong to the WhatsApp business account.** The test WABA has an approved checkout-reminder template; payment-confirmation templates may still differ from the live WABA. A Preview Razorpay payment can therefore succeed and send email without sending the same WhatsApp payment template. Confirm template status in the correct WABA before testing template messages. Urgent orders select `payment_priority_en` or `payment_priority_hi`; normal orders select the existing general/career variants in `lib/payment-whatsapp-template.ts`.
 
-Checkout recovery is operational in Preview and production-capable in code but **disabled by default in Production**. Its authenticated runner is separate from the existing daily follow-up cron. Do not enable live recovery before the live template, signed webhook, scheduler, consent review, and end-to-end checks in `docs/checkout-recovery-preview.md` are complete.
+Checkout recovery was enabled in Production on 26 December 2026. Its authenticated runner is separate from the existing daily follow-up cron and is called by a cron-job.org job every ten minutes. A live opted-in test received a reminder and its delivery callback was recorded; an earlier customer attempt was accepted by Meta but failed delivery with code `131049`. Check actual current job and deployment state, not just this historical observation. See `docs/checkout-recovery-preview.md` for configuration, monitoring and safe testing.
 
 ## Payments, orders, and Meta
 
-The customer picks a service/plan on common `/checkout`. `lib/checkout-plans.ts` is the price source of truth: the server calculates the charge and does not trust a browser-supplied price. Eligible reports may add **₹199 urgent delivery** (24 hours); this does not automatically apply to consultations. The payment handler confirms Razorpay's order/payment state before saving a paid order. Both the browser callback and Razorpay webhook may complete an order and guard against duplicate order creation.
+The customer picks a service/plan on common `/checkout`. `lib/checkout-plans.ts` is the price source of truth: the server calculates the charge and does not trust a browser-supplied price. Eligible reports may add **₹199 urgent delivery** (24 hours) and a **₹299 2027 prediction**, subject to plan eligibility. The prediction checkbox starts selected and can be changed from both the summary and add-on section; both use the same state. The categorized question picker is a UI over the existing question value; preserve custom-question behavior for other plans and verify email/admin output after changes. The payment handler confirms Razorpay's order/payment state before saving a paid order. Both the browser callback and Razorpay webhook may complete an order and guard against duplicate order creation.
 
 Preview-created orders are marked `isTestOrder` when `VERCEL_ENV=preview`. The shared admin dashboard and admin email show **TEST ORDER**. They are not real sales. The separate matchmaking repo writes the second person's data under the order's `partner` field; this repo's shared admin dashboard displays those fields.
 
@@ -96,7 +100,7 @@ For phone testing without sign-in, the owner can choose a Vercel **Deployment Pr
 
 1. Inspect `git status` and keep unrelated files/credentials out of commits. Before changing Next.js code, read the relevant bundled guide under `node_modules/next/dist/docs/` as required by `AGENTS.md`.
 2. Run `npm ci` if needed, then `npx tsc --noEmit` and `npm run build`. Local builds may require legitimate development credentials and network access for fonts; do not use Production secrets casually.
-3. Deploy to `preview`; check the latest deployment is assigned to `test.surabhiastrology.com` and uses Preview variables. Vercel's deployment button may still show a unique temporary URL.
+3. Deploy the feature branch to Preview; verify its commit, environment and URL. The stable `test.surabhiastrology.com` domain may still point at the long-lived `preview` branch, so do not assume it serves the feature deployment.
 4. From an allowed tester phone, message `hi` to the **test** WhatsApp number. Check welcome image, language selection, service/plan selection, and a checkout link beginning `https://test.surabhiastrology.com/checkout`.
 5. Complete a **Razorpay test-mode** payment with safe test data. Check amount, success page, email, and **TEST ORDER** badge in `/admin/orders`. To test WhatsApp payment confirmation, first verify the required templates exist on the **test** WABA.
 6. Confirm Preview did not emit live Meta Purchase events; check live dataset/GTM/CAPI separately if applicable.
