@@ -55,6 +55,11 @@ export default function RootLayout({
     <html lang="en" className={`${cormorantGaramond.variable} ${karla.variable}`}>
       <head>
         {/* GLOBAL GOOGLE TAG MANAGER (GTM) CODES */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-966610935"
+          strategy="afterInteractive"/>
+        <Script
+          id="google-ads-tag">{`window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new/**/Date());gtag('config','AW-966610935');`}</Script>
         {hasLiveRazorpayKey && <Script id="google-tag-manager" strategy="afterInteractive">
           {`
             if (window.location.hostname === '${META_PRODUCTION_HOSTNAME}') {
