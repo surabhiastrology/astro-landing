@@ -28,8 +28,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Celebrity Astrologer Surbhi Gupta - Personalized Astrology Reports",
-  description: "Unveil the secrets of your future with Surbhi Gupta. Personalized astrology, career guidance, and love compatibility analysis.",
+  title: "Kundli Report Online ₹999 | Personalised Janm Kundli by Celebrity Astrologer Surbhi Gupta",
+  description: "Apni personalised kundli report online order karein — Celebrity Astrologer Surbhi Gupta ke 35+ saal ke anubhav ke saath. Janm kundli, 2027 predictions aur ek free WhatsApp sawaal. Sirf ₹999.",
   ...(process.env.VERCEL_ENV === "preview" ? { robots: { index: false, follow: false } } : {}),
   alternates: {
     canonical: "https://surabhiastrology.com",
