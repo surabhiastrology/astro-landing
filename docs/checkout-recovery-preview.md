@@ -1,6 +1,6 @@
 # Checkout recovery — Preview and Production
 
-Checkout recovery records explicit WhatsApp consent only when a submitted checkout creates a Razorpay order. It does not capture half-filled forms. Before each reminder it checks Razorpay and paid orders, checks STOP opt-outs, and makes at most one template-send attempt. A phone that received a reminder is suppressed for seven days. Preview waits at least two minutes; Production waits at least one hour. The feature is **off by default in Production**.
+Checkout recovery records explicit WhatsApp consent only when a submitted checkout creates a Razorpay order. It does not capture half-filled forms. Before each reminder it checks Razorpay and paid orders, checks STOP opt-outs, and makes at most one template-send attempt. A phone that received a reminder is suppressed for seven days. Preview waits at least two minutes; Production defaults to ten minutes. Set `CHECKOUT_RECOVERY_DELAY_MINUTES` in Vercel Production to an integer from 1 to 1439 to change the delay for new checkouts, then redeploy. Invalid or missing values fall back to ten minutes. Existing records retain their original due time. The scheduler interval and execution delays add to the waiting time. The feature is **off by default in Production**.
 
 Pending reminders expire 24 hours after consent. Each run marks expired pending records as expired without sending, and rechecks the window immediately before a send. This applies to Preview and Production; the `expired` runner count reports expired records, not delivered messages.
 

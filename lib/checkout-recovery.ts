@@ -2,11 +2,12 @@ import crypto from "node:crypto";
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/mongodb";
 import { isWhatsAppPreview } from "@/lib/whatsappEnvironment";
+import { recoveryDelayMs } from "@/lib/checkout-recovery-delay";
 
 export const RECOVERY_CONSENT_TEXT =
   "Send me order and cart updates on WhatsApp by Surabhi Astrology.";
-// Keep the live delay at one hour; shorten only test checkouts for Preview/local QA.
-export const RECOVERY_DELAY_MS = isWhatsAppPreview ? 2 * 60 * 1000 : 60 * 60 * 1000;
+// Set at checkout creation; existing recovery records retain their original due time.
+export const RECOVERY_DELAY_MS = recoveryDelayMs(isWhatsAppPreview, process.env.CHECKOUT_RECOVERY_DELAY_MINUTES);
 
 // A Production deployment may contain the code without enabling live reminders.
 export const isRecoveryProductionEnabled =
