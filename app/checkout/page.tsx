@@ -13,7 +13,6 @@ import {
   getCheckoutPlan,
   supportsUrgentDelivery,
   URGENT_DELIVERY_FEE_INR,
-  NEW_YEAR_PREDICTION_FEE_INR,
 } from "@/lib/checkout-plans";
 import dayjs, { type Dayjs } from "dayjs";
 import { MobileDatePicker } from "@mui/x-date-pickers/MobileDatePicker";
@@ -950,14 +949,13 @@ function CheckoutContent() {
     process.env.NEXT_PUBLIC_CHECKOUT_RECOVERY_PREVIEW === "true" ||
     process.env.NEXT_PUBLIC_CHECKOUT_RECOVERY_PRODUCTION === "true";
   const [urgentDelivery, setUrgentDelivery] = useState(false);
-  const [newYearPrediction, setNewYearPrediction] = useState(true);
   const [loading, setLoading] = useState(false);
   const [confirmingPayment, setConfirmingPayment] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [paymentError, setPaymentError] = useState("");
   const selectedUrgentDelivery = urgentDeliveryAvailable && urgentDelivery;
-  const selectedNewYearPrediction = urgentDeliveryAvailable && newYearPrediction;
-  const finalAmount = getCheckoutAmount(checkoutPlan, selectedUrgentDelivery, selectedNewYearPrediction);
+  
+  const finalAmount = getCheckoutAmount(checkoutPlan, selectedUrgentDelivery);
 
   useEffect(() => {
     const script = document.createElement("script");
@@ -1097,7 +1095,7 @@ function CheckoutContent() {
     setLoading(true);
 
     try {
-      const checkoutForm = { ...form, phone: `${countryCode}${form.phone}`, urgentDelivery: selectedUrgentDelivery, newYearPrediction: selectedNewYearPrediction };
+      const checkoutForm = { ...form, phone: `${countryCode}${form.phone}`, urgentDelivery: selectedUrgentDelivery };
       const res = await fetch("/api/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1246,7 +1244,7 @@ function CheckoutContent() {
         <div className="my-4 h-px bg-[#E8D8B8]" />
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="font-sans text-[34px] font-bold leading-none text-[#8B1E1E]">₹{finalAmount.toLocaleString("en-IN")}</span>
-          {basePrice === 999 && !selectedUrgentDelivery && !selectedNewYearPrediction && (
+          {basePrice === 999 && !selectedUrgentDelivery && (
             <>
               <del className={`text-lg font-medium text-[#9CA3AF] ${isPremiumKundaliReport ? "border-l border-[#d9b778] pl-3" : ""}`}>₹2,999</del>
               <span className={`rounded-full px-3 py-1 text-xs font-semibold ${isPremiumKundaliReport ? "border border-[#d9aa55] bg-[#8B1E1E] text-white" : "bg-[#F4EAD6] text-[#8B1E1E]"}`}>Limited Offer</span>
@@ -1257,7 +1255,6 @@ function CheckoutContent() {
           <div className="mt-3 space-y-2 text-[15px] font-semibold text-[#6B4423]">
             <div className="flex justify-between gap-3"><span>{isPremiumKundaliReport ? "Premium Surabhi Kundali Report + Free WhatsApp Question" : "Report"}</span><span className="shrink-0 tabular-nums">₹{basePrice.toLocaleString("en-IN")}</span></div>
             {selectedUrgentDelivery && <div className="flex justify-between gap-3"><span>24-hour delivery</span><span className="tabular-nums">+₹{URGENT_DELIVERY_FEE_INR}</span></div>}
-            {urgentDeliveryAvailable && <label className="flex cursor-pointer items-center justify-between gap-3"><span className="flex items-center gap-2"><input type="checkbox" checked={newYearPrediction} onChange={(event) => setNewYearPrediction(event.target.checked)} className="h-4 w-4 shrink-0 cursor-pointer accent-[#e9be69] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B1E1E]" /><span>2027 New Year Prediction: Add-on</span></span><span className="shrink-0 tabular-nums">+₹{NEW_YEAR_PREDICTION_FEE_INR}</span></label>}
           </div>
         )}
         <div className="mt-4 flex items-center gap-3 rounded-xl bg-[#FCF7EE] px-4 py-3">
@@ -1652,15 +1649,6 @@ function CheckoutContent() {
             </div>
           )}
 
-          {urgentDeliveryAvailable && (
-            <label className={`new-year-addon relative mt-6 block cursor-pointer overflow-hidden rounded-2xl border-2 px-4 py-5 shadow-[0_8px_22px_rgba(72,19,46,0.18)] focus-within:ring-2 focus-within:ring-[#bd8636] focus-within:ring-offset-2 sm:px-6 ${selectedNewYearPrediction ? "is-selected" : ""}`}>
-              <svg aria-hidden="true" width="0" height="0" className="absolute"><filter id="checkout-zodiac-gold" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.93  0 0 0 0 0.71  0 0 0 0 0.32  -0.3333 -0.3333 -0.3333 0 1" result="gold" /><feComposite in="gold" in2="SourceGraphic" operator="in" /></filter></svg>
-              <Image src="/checkout/zodiac-wheel.webp" alt="" aria-hidden="true" width={420} height={420} sizes="176px" style={{ filter: "url(#checkout-zodiac-gold)" }} className="pointer-events-none absolute -right-10 -top-8 h-44 w-44 object-contain opacity-40 sm:-right-4 sm:h-48 sm:w-48" />
-              <span className="relative mb-3 inline-flex rounded-full border border-[#edc36c]/50 bg-[#6a274a] px-3 py-1 text-[11px] font-bold tracking-wide text-[#ffdf9b]">✨ Make your Report even better</span>
-              <span className="relative block"><span className="flex flex-wrap items-center gap-x-3 gap-y-2"><strong className="font-sans text-xl font-bold leading-tight text-[#fff5ed] sm:text-[22px]">Your 2027 New Year Prediction</strong><span className="rounded-full border border-[#e9be69] bg-[#e9be69] px-3 py-0.5 text-sm font-bold text-[#3a1329]">+ ₹299</span></span><span className="mt-2 block text-sm leading-6 text-[#f4d9df]">Discover insights for your career, relationships, finances and the year ahead.</span></span>
-              <span className="relative mt-4 flex items-center gap-3 rounded-xl border border-[#e9be69]/55 bg-[#6a274a]/75 px-3 py-3 text-sm font-bold text-[#fff7e7] sm:text-base"><input type="checkbox" name="newYearPrediction" checked={newYearPrediction} onChange={(event) => setNewYearPrediction(event.target.checked)} className="h-5 w-5 shrink-0 cursor-pointer accent-[#e9be69] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffdf9b]" /><span>Yes, Add My 2027 Prediction</span></span>
-            </label>
-          )}
           {urgentDeliveryAvailable && (
             <div className="mt-5">
               <div className="mb-1.5 flex items-center justify-between gap-3">
