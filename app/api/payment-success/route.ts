@@ -4,7 +4,7 @@ import mongoose from "mongoose";
 import { Resend } from "resend";
 import Redis from "ioredis";
 import Razorpay from "razorpay";
-import { getCheckoutAmount, getCheckoutPlanByReportType, planIncludesWhatsAppQuestion, supportsUrgentDelivery, supportsNewYearPrediction } from "@/lib/checkout-plans";
+import { getCheckoutAmount, getCheckoutPlanByReportType, planIncludesWhatsAppQuestion, supportsUrgentDelivery } from "@/lib/checkout-plans";
 import { buildOrderConfirmationEmail } from "@/lib/order-confirmation-email";
 import { formatBirthTime } from "@/lib/birth-time";
 import { getPaymentWhatsAppTemplate } from "@/lib/payment-whatsapp-template";
@@ -173,8 +173,8 @@ export async function POST(req: Request) {
       : null;
     const checkoutPlan = getCheckoutPlanByReportType(savedForm?.reportType);
     const urgentDelivery = savedForm?.urgentDelivery === true;
-    const newYearPrediction = savedForm?.newYearPrediction === true;
-    const expectedAmount = checkoutPlan ? getCheckoutAmount(checkoutPlan, urgentDelivery, newYearPrediction) : 0;
+    const newYearPrediction = false;
+    const expectedAmount = checkoutPlan ? getCheckoutAmount(checkoutPlan, urgentDelivery) : 0;
 
     if (
       gatewayOrder.id !== razorpay_order_id ||
