@@ -184,7 +184,7 @@ export async function POST(req: Request) {
       gatewayPayment.currency !== "INR" ||
       !checkoutPlan ||
       (urgentDelivery && !supportsUrgentDelivery(checkoutPlan)) ||
-      (newYearPrediction && !supportsNewYearPrediction(checkoutPlan)) ||
+      
       Number(gatewayOrder.amount) !== expectedAmount * 100 ||
       Number(gatewayPayment.amount) !== expectedAmount * 100
     ) {
