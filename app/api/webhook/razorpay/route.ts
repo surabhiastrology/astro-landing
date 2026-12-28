@@ -7,7 +7,7 @@ import Redis from "ioredis";
 import Razorpay from "razorpay";
 import { buildOrderConfirmationEmail } from "@/lib/order-confirmation-email";
 import { formatBirthTime } from "@/lib/birth-time";
-import { getCheckoutAmount, getCheckoutPlanByReportType, planIncludesWhatsAppQuestion, supportsUrgentDelivery, supportsNewYearPrediction } from "@/lib/checkout-plans";
+import { getCheckoutAmount, getCheckoutPlanByReportType, planIncludesWhatsAppQuestion, supportsUrgentDelivery } from "@/lib/checkout-plans";
 import { getPaymentWhatsAppTemplate } from "@/lib/payment-whatsapp-template";
 import { getWhatsAppSenderCredentials } from "@/lib/whatsappEnvironment";
 import { markRecoveredOrder } from "@/lib/checkout-recovery";
@@ -197,7 +197,7 @@ export async function POST(req: Request) {
       const formData = typeof savedFormData === "string" ? JSON.parse(savedFormData) : null;
       const checkoutPlan = getCheckoutPlanByReportType(formData?.reportType);
       const urgentDelivery = formData?.urgentDelivery === true;
-      const newYearPrediction = formData?.newYearPrediction === true;
+      const newYearPrediction = false;
       const isTestOrder = process.env.VERCEL_ENV === "preview";
       const recoveredFromCart = typeof gatewayOrder.notes?.recoverySourceHash === "string"
         && /^[a-f0-9]{64}$/.test(gatewayOrder.notes.recoverySourceHash);
@@ -205,9 +205,9 @@ export async function POST(req: Request) {
       if (
         !checkoutPlan ||
         (urgentDelivery && !supportsUrgentDelivery(checkoutPlan)) ||
-        (newYearPrediction && !supportsNewYearPrediction(checkoutPlan)) ||
+        
         gatewayOrder.currency !== "INR" ||
-        Number(gatewayOrder.amount) !== getCheckoutAmount(checkoutPlan, urgentDelivery, newYearPrediction) * 100 ||
+        Number(gatewayOrder.amount) !== getCheckoutAmount(checkoutPlan, urgentDelivery) * 100 ||
         Number(amountPaise) !== Number(gatewayOrder.amount)
       ) {
         return NextResponse.json({ error: "Payment does not match this order." }, { status: 400 });
