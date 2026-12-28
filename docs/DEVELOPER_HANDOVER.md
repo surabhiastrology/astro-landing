@@ -1,6 +1,6 @@
 # Developer handover: domains, payments, WhatsApp, and testing
 
-Last reviewed: 26 December 2026. This maps the code and observed setup at review time. Check the current Vercel and Meta dashboards before changing external configuration; those settings are not version-controlled. Never add credential values to this document, Git, tickets, chat, or screenshots.
+Last reviewed: 28 December 2026. This maps the code and observed setup at review time. Check the current Vercel and Meta dashboards before changing external configuration; those settings are not version-controlled. Never add credential values to this document, Git, tickets, chat, or screenshots.
 
 ## Repositories and domains
 
@@ -84,7 +84,7 @@ Checkout recovery was enabled in Production on 26 December 2026. Its authenticat
 
 ## Payments, orders, and Meta
 
-The customer picks a service/plan on common `/checkout`. `lib/checkout-plans.ts` is the price source of truth: the server calculates the charge and does not trust a browser-supplied price. Eligible reports may add **₹199 urgent delivery** (24 hours) and a **₹299 2027 prediction**, subject to plan eligibility. The prediction checkbox starts selected and can be changed from both the summary and add-on section; both use the same state. The categorized question picker is a UI over the existing question value; preserve custom-question behavior for other plans and verify email/admin output after changes. The payment handler confirms Razorpay's order/payment state before saving a paid order. Both the browser callback and Razorpay webhook may complete an order and guard against duplicate order creation.
+The customer picks a service/plan on common `/checkout`. `lib/checkout-plans.ts` is the price source of truth: the server calculates the charge and does not trust a browser-supplied price. Eligible reports may add **₹199 urgent delivery** (24 hours), subject to plan eligibility. As of 28 December 2026, the prior ₹299 2027 prediction checkout add-on and its pricing logic have been removed; do not restore them from an older branch without an explicit product decision. The categorized question picker is a UI over the existing question value; preserve custom-question behavior for other plans and verify email/admin output after changes. The payment handler confirms Razorpay's order/payment state before saving a paid order. Both the browser callback and Razorpay webhook may complete an order and guard against duplicate order creation.
 
 Preview-created orders are marked `isTestOrder` when `VERCEL_ENV=preview`. The shared admin dashboard and admin email show **TEST ORDER**. They are not real sales. The separate matchmaking repo writes the second person's data under the order's `partner` field; this repo's shared admin dashboard displays those fields.
 
