@@ -1214,7 +1214,7 @@ function CheckoutContent() {
         </div>
         {isPremiumKundaliReport ? <>
           <div className="mb-2 inline-block rounded-md bg-[#F4EAE1] px-3 py-1 text-sm font-semibold text-[#2A1400]">Order Summary</div>
-          <h2 className="mb-1 font-serif text-[28px] font-bold leading-tight text-[#78151d] lg:text-[34px]">Premium Surabhi Kundali</h2>
+          <h2 className="mb-1 font-serif text-[28px] font-bold leading-tight text-[#78151d] lg:text-[34px]">Premium Surbhi Kundali</h2>
           <p className="flex items-start gap-2 text-sm font-semibold leading-5 text-[#A66D1D] sm:text-base"><FileText aria-hidden="true" className="h-4 w-4 shrink-0 text-[#A66D1D]" /><span>10 Year Report + 1 Free WhatsApp Question</span></p>
         </> : <>
           <div className="mb-3 inline-block rounded-md bg-[#8B1E1E]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#8B1E1E]">Order Summary</div>
@@ -1255,7 +1255,7 @@ function CheckoutContent() {
         </div>
         {(selectedUrgentDelivery || urgentDeliveryAvailable) && (
           <div className="mt-3 space-y-2 text-[15px] font-semibold text-[#6B4423]">
-            <div className="flex justify-between gap-3"><span>{isPremiumKundaliReport ? "Premium Surabhi Kundali Report + Free WhatsApp Question" : "Report"}</span><span className="shrink-0 tabular-nums">₹{basePrice.toLocaleString("en-IN")}</span></div>
+            <div className="flex justify-between gap-3"><span>{isPremiumKundaliReport ? "Premium Surbhi Kundali Report + Free WhatsApp Question" : "Report"}</span><span className="shrink-0 tabular-nums">₹{basePrice.toLocaleString("en-IN")}</span></div>
             {selectedUrgentDelivery && <div className="flex justify-between gap-3"><span>24-hour delivery</span><span className="tabular-nums">+₹{URGENT_DELIVERY_FEE_INR}</span></div>}
             {urgentDeliveryAvailable && <label className="flex cursor-pointer items-center justify-between gap-3"><span className="flex items-center gap-2"><input type="checkbox" checked={newYearPrediction} onChange={(event) => setNewYearPrediction(event.target.checked)} className="h-4 w-4 shrink-0 cursor-pointer accent-[#e9be69] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B1E1E]" /><span>2027 New Year Prediction: Add-on</span></span><span className="shrink-0 tabular-nums">+₹{NEW_YEAR_PREDICTION_FEE_INR}</span></label>}
           </div>
