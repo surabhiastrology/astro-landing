@@ -2,7 +2,7 @@ import crypto from "crypto";
 import { NextResponse } from "next/server";
 import Razorpay from "razorpay";
 import { z } from "zod";
-import { getCheckoutAmount, getCheckoutPlanByReportType, supportsUrgentDelivery } from "@/lib/checkout-plans";
+import { getCheckoutAmount, getCheckoutPlanByReportType, supportsUrgentDelivery, supportsNewYearPrediction } from "@/lib/checkout-plans";
 
 const requestSchema = z.object({
   orderId: z.string().regex(/^order_[a-zA-Z0-9]+$/).max(64),
@@ -45,13 +45,13 @@ export async function POST(request: Request) {
     const form = JSON.parse(order.notes.formData) as { name?: string; reportType?: string; language?: string; urgentDelivery?: unknown; newYearPrediction?: unknown };
     const checkoutPlan = getCheckoutPlanByReportType(form.reportType);
     const urgentDelivery = form.urgentDelivery === true;
-    const newYearPrediction = false;
+    const newYearPrediction = form.newYearPrediction === true;
     if (
       !checkoutPlan ||
       (urgentDelivery && !supportsUrgentDelivery(checkoutPlan)) ||
-      
+      (newYearPrediction && !supportsNewYearPrediction(checkoutPlan)) ||
       order.currency !== "INR" ||
-      Number(order.amount) !== getCheckoutAmount(checkoutPlan, urgentDelivery) * 100
+      Number(order.amount) !== getCheckoutAmount(checkoutPlan, urgentDelivery, newYearPrediction) * 100
     ) {
       return privateResponse({ error: "Receipt details unavailable" }, 404);
     }
@@ -78,7 +78,7 @@ export async function POST(request: Request) {
       receipt: {
         name: form.name || "Customer",
         reportType: checkoutPlan.reportType,
-        amount: getCheckoutAmount(checkoutPlan, urgentDelivery),
+        amount: getCheckoutAmount(checkoutPlan, urgentDelivery, newYearPrediction),
         urgentDelivery,
         newYearPrediction,
         orderId: order.id,
