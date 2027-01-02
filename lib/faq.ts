@@ -5,7 +5,7 @@ const FAQS = [
   },
   {
     q: "How long does report delivery take?",
-    a: "Most reports are delivered within 24-48 hours after successful payment.",
+    a: "Most reports are delivered within 72 hours after successful payment.",
   },
   {
     q: "Is my birth data secure?",
